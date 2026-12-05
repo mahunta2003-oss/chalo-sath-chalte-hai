@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chalo Sath Chalte Hai - All India</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+  body{background:#f1f5f9;color:#0f172a;padding-bottom:30px}
+  .top{background:#065f46;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+  .sos{background:#7f1d1d;color:#fecaca;padding:6px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+  .sos a{background:#dc2626;color:#fff;padding:3px 10px;border-radius:6px;text-decoration:none;font-weight:700}
+  .wrap{max-width:480px;margin:12px auto;padding:0 12px}
+  .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .box{border:2px solid #059669;border-radius:10px;padding:12px;text-align:center;cursor:pointer;font-weight:700}
+  .box.blue{border-color:#2563eb;background:#eff6ff}
+  input{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
+  button{cursor:pointer;border:none;border-radius:8px;padding:10px 14px;font-weight:700;font-size:14px}
+  .bg-g{background:#059669;color:#fff;width:100%}
+  .bg-b{background:#2563eb;color:#fff;width:100%}
+  .bg-y{background:#facc15;color:#1e293b;padding:6px 10px;font-size:12px}
+  .bg-r{background:#dc2626;color:#fff;width:100%}
+  .ride{border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;margin-top:10px;background:#f8fafc}
+  .badge{background:#dcfce7;color:#166534;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700}
+  .hide{display:none!important}
+  .chat-box{background:#f1f5f9;padding:8px;border-radius:8px;max-height:140px;overflow-y:auto;margin:8px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="sos"><span>🔒 100% Number Privacy • All India Free Lift</span><a href="tel:112">🆘 SOS 112</a></div>
+<div class="top">
+  <div><b style="font-size:16px">🏍️ Chalo Sath Chalte Hai</b><div style="font-size:11px;color:#a7f3d0">All India Safe Free Lift Community</div></div>
+  <div><button class="bg-y" onclick="shareApp()">Share</button> <button class="bg-y" onclick="openOwner()">👑 Owner</button></div>
+</div>
+
+<div class="wrap">
+  <div id="authCard" class="card">
+    <h3 style="text-align:center">Apna Route Chunein (All India)</h3>
+    <div class="grid">
+      <div class="box" onclick="setRole('rider')">🛵 Main Rider Hoon<br><small style="font-weight:400">Free Lift Dunga</small></div>
+      <div class="box blue" onclick="setRole('passenger')">🙋 Main Passenger Hoon<br><small style="font-weight:400">Free Lift Chahiye</small></div>
+    </div>
+    <div id="loginForm" class="hide">
+      <h4 id="roleLbl" style="color:#059669;margin-top:6px">Rider Login / Register</h4>
+      <input id="uName" placeholder="Apna Poora Naam (Naye user ke liye)" />
+      <input id="uMob" type="tel" maxlength="10" placeholder="10-Digit Mobile Number (Hidden rahega)" />
+      <input id="uPin" type="password" maxlength="4" placeholder="Apna 4-Digit Secret PIN banayein/dalein" />
+      <button class="bg-g" onclick="doLogin()">✅ Secure Login / Register</button>
+    </div>
+  </div>
+
+  <div id="mainCard" class="hide">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+      <div><b id="welcomeTxt">Namaste</b> <span class="badge" id="roleBadge">Rider</span></div>
+      <button class="bg-y" onclick="logout()">Logout</button>
+    </div>
+
+    <div id="riderBox" class="card hide">
+      <h4>➕ Naya All-India Route Jodein</h4>
+      <input id="rState" placeholder="State (Jaise: Odisha, Delhi, Maharashtra...)" />
+      <input id="rFrom" placeholder="Kahan Se (City / Area)" />
+      <input id="rTo" placeholder="Kahan Tak (City / Destination)" />
+      <input id="rTime" placeholder="Samay aur Gaadi (Jaise: Subah 9 AM - Bike)" />
+      <button class="bg-g" onclick="addRide()">🚀 Free Ride Publish Karein</button>
+    </div>
+
+    <div class="card">
+      <h4>🔍 All India Free Rides Dhundhein</h4>
+      <input id="qSearch" oninput="renderRides()" placeholder="State, City ya Route likh kar search karein..." />
+      <div id="ridesList"></div>
+    </div>
+
+    <div id="chatCard" class="card hide">
+      <h4>💬 Safe In-App Chat (Number Hidden)</h4>
+      <div id="chatMsgs" class="chat-box"></div>
+      <div style="display:flex;gap:6px">
+        <input id="chatInp" placeholder="Message likhein..." style="margin:0" />
+        <button class="bg-b" style="width:auto" onclick="sendMsg()">Bhejein</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ownerCard" class="card hide">
+    <div style="display:flex;justify-content:space-between"><h4>👑 Owner Control Panel</h4><button class="bg-y" onclick="closeOwner()">Band Karein</button></div>
+    <p style="font-size:12px;color:#475569;margin:6px 0">Total Users: <b id="totUsers">0</b> | Total Rides: <b id="totRides">0</b></p>
+    <div id="ownerRides"></div>
+  </div>
+
+  <button class="bg-r" onclick="sendComplaint()">📩 Owner Ko WhatsApp / Complaint Bhejein</button>
+</div>
+
+<script>
+const OWNER_MOB = "8018602823"; // Yahan apna 10-digit mobile number dalein
+const OWNER_PIN = "2211";       // Yahan apna secret Owner PIN dalein
+
+let db = JSON.parse(localStorage.getItem("csc_all_india")) || { users:{}, rides:[], chats:{} };
+let me = JSON.parse(localStorage.getItem("csc_me")) || null;
+let selRole = "rider", activeRideId = null;
+
+function save(){ localStorage.setItem("csc_all_india", JSON.stringify(db)); }
+function setRole(r){ selRole=r; document.getElementById("loginForm").classList.remove("hide"); document.getElementById("roleLbl").innerText=(r==="rider"?"🛵 Rider":"🙋 Passenger")+" Secure Login"; }
+
+function doLogin(){
+  const name=document.getElementById("uName").value.trim(), mob=document.getElementById("uMob").value.trim(), pin=document.getElementById("uPin").value.trim();
+  if(mob.length!==10 || pin.length!==4) return alert("10-digit Mobile aur 4-digit PIN zaroori hai!");
+  if(db.users[mob]){
+    if(db.users[mob].pin !== pin) return alert("❌ Galat PIN! Sahi 4-digit PIN dalein.");
+    me = db.users[mob]; me.role = selRole;
+  } else {
+    if(name.length<2) return alert("Naye account ke liye apna Naam likhein!");
+    me = { name, mob, pin, role: selRole };
+    db.users[mob] = me; save();
+  }
+  localStorage.setItem("csc_me", JSON.stringify(me)); initApp();
+}
+
+function initApp(){
+  if(!me) return;
+  document.getElementById("authCard").classList.add("hide");
+  document.getElementById("mainCard").classList.remove("hide");
+  document.getElementById("welcomeTxt").innerText = "Namaste, " + me.name;
+  document.getElementById("roleBadge").innerText = me.role.toUpperCase();
+  document.getElementById("riderBox").classList.toggle("hide", me.role!=="rider");
+  renderRides();
+}
+
+function logout(){ localStorage.removeItem("csc_me"); me=null; location.reload(); }
+
+function addRide(){
+  const st=document.getElementById("rState").value.trim(), fr=document.getElementById("rFrom").value.trim(), to=document.getElementById("rTo").value.trim(), tm=document.getElementById("rTime").value.trim();
+  if(!st || !fr || !to) return alert("State, Kahan Se, aur Kahan Tak likhna zaroori hai!");
+  db.rides.unshift({ id:Date.now(), rider:me.name, mob:me.mob, state:st, from:fr, to:to, time:tm||"Aaj" });
+  save(); renderRides(); alert("✅ Aapki All-India Free Ride add ho gayi!");
+}
+
+function renderRides(){
+  const q = document.getElementById("qSearch").value.toLowerCase();
+  const list = db.rides.filter(r => (r.state+r.from+r.to+r.rider).toLowerCase().includes(q));
+  document.getElementById("ridesList").innerHTML = list.length ? list.map(r => `
+    <div class="ride">
+      <span class="badge">${r.state}</span> <b>${r.from} ➔ ${r.to}</b>
+      <div style="font-size:12px;color:#475569;margin:4px 0">Rider: ${r.rider} (🔒 Number Hidden) • ${r.time}</div>
+      <button class="bg-b" onclick="openChat(${r.id})">💬 Safe Chat / Lift Maangein</button>
+    </div>`).join("") : "<p style='font-size:13px;color:#64748b;margin-top:8px'>Abhi koi ride nahi hai. Upar se naya route jodein!</p>";
+}
+
+function openChat(id){
+  activeRideId = id; document.getElementById("chatCard").classList.remove("hide");
+  const msgs = db.chats[id] || ["System: Number privacy on hai. Yahan safe baat karein."];
+  document.getElementById("chatMsgs").innerHTML = msgs.map(m=>`<div style="margin-bottom:4px">${m}</div>`).join("");
+}
+
+function sendMsg(){
+  const txt = document.getElementById("chatInp").value.trim(); if(!txt || !activeRideId) return;
+  if(!db.chats[activeRideId]) db.chats[activeRideId] = ["System: Number privacy on hai."];
+  db.chats[activeRideId].push(`<b>${me.name}:</b> ${txt}`);
+  document.getElementById("chatInp").value = ""; save(); openChat(activeRideId);
+}
+
+function openOwner(){
+  const m = prompt("Owner Mobile Number darj karein:");
+  const p = prompt("Owner Secret PIN darj karein:");
+  if(m !== OWNER_MOB || p !== OWNER_PIN) return alert("❌ Galat Owner Mobile ya PIN!");
+  document.getElementById("ownerCard").classList.remove("hide");
+  document.getElementById("totUsers").innerText = Object.keys(db.users).length;
+  document.getElementById("totRides").innerText = db.rides.length;
+  document.getElementById("ownerRides").innerHTML = db.rides.map((r,i)=>`<div class="ride">${r.state}: ${r.from}➔${r.to} (${r.rider} - ${r.mob}) <button class="bg-r" style="margin-top:4px" onclick="delRide(${i})">Delete</button></div>`).join("");
+}
+function delRide(i){ db.rides.splice(i,1); save(); openOwner(); renderRides(); }
+function closeOwner(){ document.getElementById("ownerCard").classList.add("hide"); }
+function sendComplaint(){ const c=prompt("Owner ke liye WhatsApp message likhein:"); if(c) window.open("https://whatsapp.com"+OWNER_MOB+"&text="+encodeURIComponent(c),"_blank"); }
+function shareApp(){ window.open("https://whatsapp.com"+encodeURIComponent("🏍️ Chalo Sath Chalte Hai - All India Free Lift! "+window.location.href),"_blank"); }
+initApp();
+</script>
+</body>
+</html>
+<div id="ownerLoginBox" class="card hide" style="max-width:456px;margin:10px auto">
+  <h4>👑 Owner Secure Login</h4>
+  <input id="oMobInp" type="tel" maxlength="10" placeholder="Owner 10-Digit Mobile" />
+  <input id="oPinInp" type="password" maxlength="4" placeholder="Owner 4-Digit PIN" />
+  <button class="bg-g" onclick="verifyOwner()">🔓 Owner Panel Kholein</button>
+</div>
+<script>
+function openOwner(){ const b=document.getElementById("ownerLoginBox"); b.classList.toggle("hide"); b.scrollIntoView(); }
+function verifyOwner(){
+  const m=document.getElementById("oMobInp").value.trim(), p=document.getElementById("oPinInp").value.trim();
+  if(m!==OWNER_MOB || p!==OWNER_PIN) return alert("❌ Galat Owner Mobile ya PIN!");
+  document.getElementById("ownerLoginBox").classList.add("hide");
+  document.getElementById("ownerCard").classList.remove("hide");
+  document.getElementById("totUsers").innerText=Object.keys(db.users).length;
+  document.getElementById("totRides").innerText=db.rides.length;
+  document.getElementById("ownerRides").innerHTML=db.rides.map((r,i)=>`<div class="ride">${r.state}: ${r.from}➔${r.to} (${r.rider} - ${r.mob}) <button class="bg-r" style="margin-top:4px" onclick="delRide(${i})">Delete</button></div>`).join("");
+}
+</script>
+<script>
+function shareApp(){ location.href = "https://whatsapp.com" + encodeURIComponent("🏍️ Chalo Sath Chalte Hai - All India Free Lift Community! Abhi judein: " + window.location.href); }
+function sendComplaint(){ const c=prompt("Owner ke liye WhatsApp message likhein:"); if(c) location.href = "https://whatsapp.com" + OWNER_MOB + "&text=" + encodeURIComponent(c); }
+</script>
+<script>
+function shareApp(){ location.href = "https://whatsapp.com" + encodeURIComponent("🏍️ Chalo Sath Chalte Hai - All India Free Lift Community! Abhi judein: " + window.location.href); }
+function sendComplaint(){ const c=prompt("Owner ke liye WhatsApp message likhein:"); if(c) location.href = "https://whatsapp.com" + OWNER_MOB + "&text=" + encodeURIComponent(c); }
+</script>
