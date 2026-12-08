@@ -1047,9 +1047,82 @@ window.endCurrentRide = async function() {
   if (typeof oldEndRide === "function") await oldEndRide();
   alert("🏁 Ride Khatam Ho Gayi!\n\nYeh 100% FREE Lift thi. Agar Passenger apni khushi se Rider ko Petrol Sahyog (Tip) dena chahe toh de sakta hai (Bilkul zaroori nahi hai). Dhanyawad!");
 };
+function getDistKm(lat1, lon1, lat2, lon2) {
+  const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+window.sendInstantRequest = async function() {
+  const pickup = document.getElementById("passPickup").value.trim() || myAddress;
+  const drop = document.getElementById("passDrop").value.trim();
+  const vPref = document.getElementById("passVehiclePref").value;
+  const gPref = document.getElementById("passGenderPref").value;
+  if (!drop) return alert("Kahan tak jana hai (Destination) likhein!");
+
+  const riders = Object.values(usersMap || {}).filter(u =>
+    u.role === "Rider" && u.approved && u.onDuty &&
+    (vPref === "Any" || u.vehicleType === vPref) &&
+    (gPref === "Any" || u.gender === gPref)
+  ).sort((a, b) => getDistKm(myLat, myLng, a.lat || myLat, a.lng || myLng) - getDistKm(myLat, myLng, b.lat || myLat, b.lng || myLng));
+
+  if (!riders.length) {
+    document.getElementById("searchStatus").style.display = "block";
+    document.getElementById("searchStatus").innerText = "⏳ Abhi koi rider uplabdh nahi hai. Kripya kuchh samay baad dubara try karein!";
+    return;
+  }
+
+  const reqId = "req_" + Date.now();
+  const otp = Math.floor(1000 + Math.random() * 9000);
+  await dbPut(`rideRequests/${reqId}`, {
+    reqId, passUid: currentUser.uid, passName: currentUser.name, passDp: currentUser.dp,
+    pickup, drop, vPref, gPref, otp, status: "ringing", targetRiderUid: riders[0].uid,
+    triedRiders: [riders[0].uid], createdAt: Date.now()
+  });
+  await dbPatch(`users/${currentUser.uid}`, { fromLoc: pickup, toLoc: drop, statusText: "Rider Dhoondh Rahe Hain" });
+  document.getElementById("searchStatus").style.display = "block";
+  document.getElementById("searchStatus").innerText = `🔔 Sabse nazdeeki rider (${riders[0].name}) ko 30s ring bheji gayi hai (1/6)...`;
+};
+
+window.forwardOrCancelRing = async function(req) {
+  document.getElementById("riderRingModal").style.display = "none";
+  activeRingId = null;
+  const tried = req.triedRiders || [];
+  if (tried.length >= 6) {
+    await dbPatch(`rideRequests/${req.reqId}`, { status: "timeout" });
+    return;
+  }
+  const nextRider = Object.values(usersMap || {}).filter(u =>
+    u.role === "Rider" && u.approved && u.onDuty && !tried.includes(u.uid) &&
+    (req.vPref === "Any" || u.vehicleType === req.vPref) &&
+    (req.gPref === "Any" || u.gender === req.gPref)
+  ).sort((a, b) => getDistKm(myLat, myLng, a.lat || myLat, a.lng || myLng) - getDistKm(myLat, myLng, b.lat || myLat, b.lng || myLng))[0];
+
+  if (nextRider) {
+    tried.push(nextRider.uid);
+    await dbPatch(`rideRequests/${req.reqId}`, { targetRiderUid: nextRider.uid, triedRiders: tried });
+  } else {
+    await dbPatch(`rideRequests/${req.reqId}`, { status: "timeout" });
+  }
+};
+
+setInterval(() => {
+  if (!currentUser || currentUser.role !== "Passenger") return;
+  const myLatest = Object.values(rideRequests || {}).filter(r => r.passUid === currentUser.uid).sort((a,b) => b.createdAt - a.createdAt)[0];
+  const st = document.getElementById("searchStatus");
+  if (!myLatest || !st) return;
+  if (myLatest.status === "ringing") {
+    st.style.display = "block";
+    st.innerText = `🔔 Rider ko ring ja rahi hai (${(myLatest.triedRiders||[]).length}/6) • 30s mein accept na karne par agle rider ko jayegi...`;
+  } else if (myLatest.status === "timeout") {
+    st.style.display = "block";
+    st.innerText = "⏳ Sabhi aas-paas ke riders busy hain ya request kaat di gayi hai. Kripya kuchh samay baad dubara try karein!";
+  }
+}, 2500);
 </script>
 </body>
 </html>
+
 
 
 
