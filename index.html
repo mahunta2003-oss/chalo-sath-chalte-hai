@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+< lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -116,7 +116,7 @@
     .route-pill { background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px; border-radius: 10px; font-size: 11px; color: #1e3a8a; margin-top: 6px; }
   </style>
 </head>
-<body>
+<>
 <div class="app-wrapper">
   <!-- TOP SOS & PRIVACY STRIP -->
   <div class="sos-strip">
@@ -1023,7 +1023,33 @@ window.onload = function() {
   setInterval(syncAllData, 4000);
   setInterval(() => { if (currentUser) captureLiveGps(false); }, 10000);
 };
+function shareAppLink() {
+  const url = "https://github.io";
+  const msg = "🛵🚗 *Chalo Sath Chalte Hai* - Odisha Free Bike/Car Lift App!\n\nBina kisi kiraye (100% FREE ₹0) ke lift lein ya dein. Abhi judiye:\n" + url;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  }
+  window.location.href = "https://whatsapp.com" + encodeURIComponent(msg);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const agreeBox = document.getElementById("agreeCheck")?.closest("div")?.parentElement;
+  if (agreeBox) {
+    agreeBox.innerHTML = `
+      <strong>📜 No-Force Agreement:</strong> Yeh 100% Free Lift seva hai. Koi kisi ko <strong>paise dene ke liye jabardasti nahi karega</strong>. Ride khatam hone ke baad agar Passenger apni khushi se Rider ko <strong>Petrol Sahyog (Tip)</strong> dena chahe toh de sakta hai, par yeh bilkul zaroori nahi hai.
+      <div style="margin-top:6px;"><input type="checkbox" id="agreeCheck" /> <label for="agreeCheck"><strong>Main sahmat hoon (I Agree)</strong></label></div>
+    `;
+  }
+});
+
+const oldEndRide = window.endCurrentRide;
+window.endCurrentRide = async function() {
+  if (typeof oldEndRide === "function") await oldEndRide();
+  alert("🏁 Ride Khatam Ho Gayi!\n\nYeh 100% FREE Lift thi. Agar Passenger apni khushi se Rider ko Petrol Sahyog (Tip) dena chahe toh de sakta hai (Bilkul zaroori nahi hai). Dhanyawad!");
+};
 </script>
 </body>
 </html>
+
+
 
