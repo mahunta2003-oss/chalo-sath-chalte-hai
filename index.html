@@ -3,434 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Chalo Sath Chalte Hai - Odisha Free Ride</title>
+  <title>Od-Deb-Passenger - Odisha Free Lift App</title>
   <link rel="stylesheet" href="https://unpkg.com" />
   <script src="https://unpkg.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background: #f1f5f9;
-      color: #0f172a;
-      min-height: 100vh;
+      background: #f1f5f9; color: #0f172a; min-height: 100vh;
       padding-top: calc(env(safe-area-inset-top, 18px) + 14px);
       padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 20px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .app-wrapper { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 12px; }
-    .sos-strip {
+    .wrap { width: 100%; max-width: 480px; padding: 0 12px; }
+    .sos-bar {
       background: #dc2626; color: #fff; padding: 8px 12px; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; font-weight: 700; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(220,38,38,0.25);
+      font-size: 11px; font-weight: 700; margin-bottom: 10px;
     }
-    .sos-strip a { background: #fff; color: #dc2626; padding: 4px 10px; border-radius: 99px; text-decoration: none; font-weight: 800; }
+    .sos-bar a { background: #fff; color: #dc2626; padding: 4px 10px; border-radius: 99px; text-decoration: none; font-weight: 800; }
     header {
-      background: linear-gradient(135deg, #064e3b, #047857); color: #fff;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
       padding: 14px; border-radius: 16px; margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 4px 12px rgba(6,78,59,0.2);
     }
-    .header-title { cursor: pointer; user-select: none; }
-    .header-title h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
-    .header-title p { font-size: 11px; color: #a7f3d0; margin-top: 2px; }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
-    .pill-btn {
-      background: #10b981; color: #fff; border: none; padding: 7px 10px;
-      border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .lang-btn { background: #fef3c7; color: #92400e; }
-    .card {
-      background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.06); border: 1px solid #e2e8f0;
-    }
-    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .role-box {
-      border: 2px solid #059669; background: #ecfdf5; border-radius: 14px;
-      padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.15s;
-    }
-    .role-box.pass { border-color: #2563eb; background: #eff6ff; }
-    .role-box h3 { font-size: 14px; margin-top: 6px; color: #0f172a; }
-    .role-box p { font-size: 11px; color: #475569; margin-top: 2px; }
-    .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 10px 0 4px; }
-    input[type="text"], input[type="tel"], input[type="password"], input[type="date"], input[type="time"], select {
-      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-      font-size: 14px; background: #f8fafc; color: #0f172a; outline: none;
-    }
-    input:focus, select:focus { border-color: #059669; background: #fff; }
-    .file-box {
-      display: block; background: #f0fdf4; border: 1.5px dashed #059669;
-      padding: 10px; border-radius: 10px; text-align: center; font-size: 12px;
-      font-weight: 700; color: #065f46; cursor: pointer; margin-top: 4px;
-    }
+    header h1 { font-size: 16px; font-weight: 800; }
+    header p { font-size: 11px; color: #bfdbfe; }
+    .pill { background: #3b82f6; color: #fff; border: none; padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .lbl { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 9px 0 4px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; outline: none; }
+    .file-box { display: block; background: #eff6ff; border: 1.5px dashed #2563eb; padding: 10px; border-radius: 10px; text-align: center; font-size: 12px; font-weight: 700; color: #1e40af; cursor: pointer; }
     .file-box input { display: none; }
-    .btn-primary {
-      width: 100%; background: #059669; color: #fff; border: none; padding: 12px;
-      border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 12px;
-    }
-    .btn-blue { background: #2563eb; color: #fff; border: none; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-warning {
-      width: 100%; background: #f59e0b; color: #fff; border: none; padding: 12px;
-      border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px;
-    }
-    .btn-danger {
-      background: #dc2626; color: #fff; border: none; padding: 8px 12px;
-      border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .btn { width: 100%; border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; }
-    .dp-circle { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #059669; background: #e2e8f0; }
-    .badge-verified { background: #dbeafe; color: #1d4ed8; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 800; }
-    .badge-pending { background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 800; }
-    .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .tab-btn { padding: 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .tab-btn.active { background: #064e3b; color: #fff; border-color: #064e3b; }
-    #map { width: 100%; height: 230px; border-radius: 12px; border: 1px solid #cbd5e1; z-index: 1; }
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75);
-      z-index: 9999; align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal-box {
-      background: #fff; width: 100%; max-width: 440px; border-radius: 16px;
-      padding: 16px; max-height: 88vh; overflow-y: auto;
-    }
-    .chat-box {
-      height: 240px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0;
-      border-radius: 12px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .msg-bubble { max-width: 82%; padding: 8px 10px; border-radius: 12px; font-size: 12px; line-height: 1.4; word-break: break-word; }
-    .msg-me { align-self: flex-end; background: #dcfce7; color: #064e3b; }
-    .msg-other { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
-    .inline-row { display: flex; gap: 6px; align-items: center; }
-    .counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .counter-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; text-align: center; }
-    .counter-card h2 { font-size: 20px; color: #059669; }
-    .counter-card span { font-size: 11px; color: #475569; font-weight: 700; }
-    .vault-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 8px; background: #f8fafc; font-size: 12px; }
-    .doc-thumb { width: 70px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #94a3b8; cursor: zoom-in; }
-    .ring-circle {
-      width: 64px; height: 64px; border-radius: 50%; background: #dc2626; color: #fff;
-      font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      margin: 10px auto; animation: pulse 1s infinite;
-    }
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-    .route-pill { background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px; border-radius: 10px; font-size: 11px; color: #1e3a8a; margin-top: 6px; }
+    .dp { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #2563eb; }
+    .tab-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+    .tab-btn { padding: 8px 3px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 10px; cursor: pointer; }
+    .tab-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .box-item { border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; margin-bottom: 8px; background: #f8fafc; font-size: 12px; }
+    #map { width: 100%; height: 220px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top: 8px; z-index: 1; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 9999; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: #fff; width: 100%; max-width: 440px; border-radius: 16px; padding: 16px; max-height: 86vh; overflow-y: auto; }
+    .chat-box { height: 220px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .msg { max-width: 82%; padding: 7px 10px; border-radius: 10px; font-size: 12px; }
+    .msg-me { align-self: flex-end; background: #dbeafe; color: #1e3a8a; }
+    .msg-other { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; }
+    .row { display: flex; gap: 6px; align-items: center; }
+    .star-btn { font-size: 26px; background: none; border: none; cursor: pointer; }
   </style>
 </head>
-<>
-<div class="app-wrapper">
-  <!-- TOP SOS & PRIVACY STRIP -->
-  <div class="sos-strip">
-    <span id="txtTopBanner">🛡 All Odisha Free Lift • Zero Number Leak</span>
-    <div style="display:flex;gap:6px;">
-      <button type="button" onclick="triggerAppSOS()" style="background:#fef08a;color:#991b1b;border:none;padding:4px 8px;border-radius:99px;font-weight:800;font-size:11px;cursor:pointer;">🚨 SOS Alert</button>
+<body>
+<div class="wrap">
+  <div class="sos-bar">
+    <span id="topBanner">🛡 Od-Deb-Passenger • 100% Free Lift</span>
+    <div class="row">
+      <button type="button" onclick="sendSOS()" style="background:#fef08a;color:#991b1b;border:none;padding:4px 8px;border-radius:99px;font-weight:800;font-size:11px;">🚨 SOS</button>
       <a href="tel:112">📞 112</a>
     </div>
   </div>
 
-  <!-- HEADER (5 TAPS UNLOCKS OWNER PANEL) -->
   <header>
-    <div class="header-title" onclick="secretOwnerTap()">
-      <h1>🛵🚗 Chalo Sath Chalte Hai</h1>
-      <p id="txtSubTitle">Odisha Live Map • Safe Community Ride</p>
+    <div>
+      <h1>🙋 Od-Deb-Passenger</h1>
+      <p>All Over Odisha Free Bike/Car Lift</p>
     </div>
-    <div class="header-actions">
-      <button type="button" class="pill-btn lang-btn" onclick="toggleLanguage()" id="langToggleBtn">ଓଡ଼ିଆ</button>
-      <button type="button" class="pill-btn" onclick="shareAppLink()">📲 Share</button>
+    <div class="row">
+      <button type="button" class="pill" style="background:#fef3c7;color:#92400e;" onclick="toggleLang()" id="langBtn">ଓଡ଼ିଆ</button>
+      <button type="button" class="pill" onclick="shareApp()">📲 Share</button>
     </div>
   </header>
+  <div id="regCard" class="card">
+    <h2 style="font-size:16px;text-align:center;color:#1e3a8a;">🙋 Passenger Registration (100% Free Lift)</h2>
+    <p style="font-size:11px;color:#64748b;text-align:center;margin-bottom:8px;">Bina kisi kiraye ke Odisha bhar mein free lift lein</p>
 
-  <!-- OWNER MASTER CONTROL PANEL -->
-  <div id="ownerPanel" class="card" style="display:none;border:2px solid #059669;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:15px;color:#064e3b;">👑 Owner Master Control</h3>
-      <button type="button" class="btn-danger" onclick="lockOwnerPanel()">✕ Lock</button>
-    </div>
+    <label class="lbl">👤 Poora Naam (Sabko Dikhega)</label>
+    <input type="text" id="pName" placeholder="Apna asli naam likhein" />
 
-    <!-- LIVE COUNTERS -->
-    <div class="counter-grid">
-      <div class="counter-card">
-        <h2 id="totalRidersCount">0</h2>
-        <span>🛵 Total Riders</span>
-      </div>
-      <div class="counter-card">
-        <h2 id="totalPassengersCount" style="color:#2563eb;">0</h2>
-        <span>🙋 Total Passengers</span>
-      </div>
-    </div>
+    <label class="lbl">⚧ Gender</label>
+    <select id="pGender"><option value="Male">Male (Purush)</option><option value="Female">Female (Mahila)</option></select>
 
-    <!-- LIVE SOS ALERTS BOX -->
-    <div id="ownerSosBox" style="display:none;background:#fef2f2;border:2px solid #dc2626;padding:10px;border-radius:12px;margin-bottom:10px;">
-      <strong style="color:#dc2626;font-size:13px;">🚨 EMERGENCY SOS ALERTS!</strong>
-      <div id="ownerSosList" style="font-size:12px;margin-top:6px;"></div>
-    </div>
+    <label class="lbl">📱 Apna Mobile Number (10 Digits - Hidden)</label>
+    <input type="tel" id="pMobile" maxlength="10" placeholder="10-digit mobile number" />
 
-    <!-- OWNER WALLET -->
-    <div class="vault-item">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>💰 Owner Wallet (NGO / Bank):</strong>
-        <strong style="font-size:16px;color:#059669;" id="ownerWalletText">₹0</strong>
-      </div>
-      <div class="inline-row" style="margin-top:6px;">
-        <input type="text" id="ngoNoteInput" placeholder="NGO/Bank transfer note..." style="padding:7px;font-size:12px;" />
-        <button type="button" class="btn-blue" onclick="recordNgoTransfer()">Send</button>
-      </div>
-      <div id="ngoLogsList" style="font-size:11px;color:#475569;margin-top:5px;"></div>
-    </div>
-
-    <div class="vault-item">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>⚙ Rider Auto-Approve:</strong>
-        <button type="button" id="autoApproveBtn" class="btn-sm" style="background:#e2e8f0;" onclick="toggleAutoApprove()">OFF</button>
-      </div>
-      <label class="field-label">Login Contribution:</label>
-      <select id="loginFeeSelect" onchange="changeLoginFee()">
-        <option value="0">🆓 FREE (₹0)</option>
-        <option value="10">₹10 / Login</option>
-        <option value="20">₹20 / Login</option>
-        <option value="30">₹30 / Login</option>
-        <option value="40">₹40 / Login</option>
-        <option value="50">₹50 / Login</option>
-      </select>
-    </div>
-
-    <div class="vault-item">
-      <strong>📍 Live Riders & Passengers (Raste Mein Kahan Hain + Aadhaar/DL):</strong>
-      <p style="font-size:10px;color:#64748b;margin-bottom:6px;">Photo par tap karke bina gallery download ke Zoom dekhein.</p>
-      <div id="ownerUsersVaultList">Koi record nahi</div>
-    </div>
-
-    <div class="vault-item">
-      <strong>🚫 Permanent Blocked Users (1-Click Unblock):</strong>
-      <div id="ownerBlockedList" style="margin-top:6px;">Koi blocked user nahi hai</div>
-    </div>
-
-    <div class="vault-item">
-      <strong>🛡 Safety Monitor & User Support Chats:</strong>
-      <div id="ownerMonitorChatsList" style="margin-top:6px;">Koi chat nahi hai</div>
-    </div>
-
-    <div class="vault-item">
-      <strong>🔑 Change 10-Char Owner Password:</strong>
-      <div class="inline-row" style="margin-top:6px;">
-        <input type="text" id="newOwnerPinInput" maxlength="10" placeholder="New 10-char password" style="padding:7px;font-size:12px;" />
-        <button type="button" class="btn-blue" onclick="changeOwnerPin()">Save</button>
+    <div style="background:#eff6ff;border:1px solid #93c5fd;padding:10px;border-radius:10px;margin-top:9px;">
+      <strong style="font-size:12px;color:#1e3a8a;">👨‍👩‍👧 Family Emergency WhatsApp Number (Suraksha)</strong>
+      <p style="font-size:10px;color:#475569;margin:2px 0 6px;">Ride ke dauran 1-tap mein gharwalon ko live location bhejne ke liye (Apna number mat dalein)</p>
+      <div class="row">
+        <select id="pFamRel" style="width:42%;font-size:12px;">
+          <option value="Father">👨 Father</option>
+          <option value="Mother">👩 Mother</option>
+          <option value="Brother">👦 Brother</option>
+          <option value="Sister">👧 Sister</option>
+          <option value="Husband">🤵 Husband</option>
+          <option value="Wife">👰 Wife</option>
+          <option value="Family">🤝 Other</option>
+        </select>
+        <input type="tel" id="pFamMobile" maxlength="10" placeholder="Family WhatsApp No." style="flex:1;font-size:12px;" />
       </div>
     </div>
+
+    <label class="lbl">📸 Live Camera Selfie (DP - Gallery Band)</label>
+    <label class="file-box">📷 Camera Se Live Selfie Lein (Auto 70 KB)<input type="file" accept="image/*" capture="user" onchange="compressImg(this,'dp','dpPrev')" /></label>
+    <img id="dpPrev" style="display:none;width:68px;height:68px;border-radius:50%;object-fit:cover;margin:6px auto;" />
+
+    <label class="lbl">🪪 12-Digit Aadhaar Number</label>
+    <input type="tel" id="pAadhaar" maxlength="12" placeholder="12-digit Aadhaar number" />
+
+    <label class="lbl">🪪 Aadhaar Card Photo (Auto 70 KB - Sirf Owner Dekhenge)</label>
+    <label class="file-box">📎 Aadhaar Photo Khinchein / Chunein<input type="file" accept="image/*" onchange="compressImg(this,'aadhaar','aadPrev')" /></label>
+    <img id="aadPrev" style="display:none;width:96px;height:60px;border-radius:8px;object-fit:cover;margin:6px auto;" />
+
+    <div style="background:#fefce8;border:1px solid #fde047;padding:10px;border-radius:10px;margin-top:10px;font-size:11px;">
+      <strong>📜 No-Force Agreement:</strong> Yeh 100% Free Lift seva hai. Koi kisi ko <strong>paise dene ke liye jabardasti nahi karega</strong>. Ride khatam hone ke baad agar Passenger apni khushi se Rider ko <strong>Petrol Sahyog (Tip)</strong> dena chahe toh de sakta hai, par yeh bilkul zaroori nahi hai.
+      <div style="margin-top:6px;"><input type="checkbox" id="pAgree" style="width:auto;" /> <label for="pAgree"><strong>Main sahmat hoon (I Agree)</strong></label></div>
+    </div>
+
+    <p id="pFeeTxt" style="font-size:12px;font-weight:700;color:#2563eb;margin-top:8px;">💳 Contribution: ₹0 (FREE)</p>
+    <button type="button" class="btn btn-blue" onclick="registerPassenger()">✅ Submit & Ride Book Karein</button>
+    <button type="button" class="btn btn-green" onclick="openSupportChat()">📩 Owner Se Direct Chat / Help</button>
   </div>
-  <div id="roleSelectCard" class="card">
-    <h2 style="font-size:16px;text-align:center;" id="txtJoinHeading">Aap Kis Roop Mein Judna Chahte Hain?</h2>
-    <p style="font-size:11px;color:#64748b;text-align:center;margin-top:4px;">Ghar baithe online verification • Kisi office jaane ki zaroorat nahi</p>
-    <div class="role-grid">
-      <div class="role-box" onclick="openLoginForm('Rider')">
-        <div style="font-size:28px;">🛵🚗</div>
-        <h3 id="txtRoleRider">Main Rider Hoon</h3>
-        <p>Free Lift Dunga</p>
-      </div>
-      <div class="role-box pass" onclick="openLoginForm('Passenger')">
-        <div style="font-size:28px;">🙋‍♀️🙋‍♂️</div>
-        <h3 id="txtRolePass">Main Passenger Hoon</h3>
-        <p>Free Lift Chahiye</p>
-      </div>
-    </div>
-    <button type="button" class="btn-blue" style="width:100%;margin-top:12px;" onclick="openOwnerSupportChat()">📩 Owner Se Direct Chat / Complaint (Send Photo/QR)</button>
-  </div>
-
-  <div id="loginCard" class="card" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 id="loginTitle" style="font-size:15px;color:#064e3b;">Login</h3>
-      <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="backToRoles()">← Back</button>
-    </div>
-    <label class="field-label">👤 Poora Naam (Sabko Dikhega)</label>
-    <input type="text" id="regName" placeholder="Apna asli naam likhein" />
-    <label class="field-label">⚧ Gender (Mahila Suraksha Filter ke liye)</label>
-    <select id="regGender"><option value="Male">Male (Purush)</option><option value="Female">Female (Mahila)</option></select>
-    <label class="field-label">📱 Mobile Number (10 Digits - Sirf Owner ke liye Hidden)</label>
-    <input type="tel" id="regMobile" maxlength="10" placeholder="10-digit mobile number" />
-    <label class="field-label">📸 Live Camera Selfie (DP - Gallery Upload Band)</label>
-    <label class="file-box">📷 Camera Kholkar Live Selfie Lein (Auto 70 KB)<input type="file" id="regDpFile" accept="image/*" capture="user" onchange="compressAndPreview(this,'dpData','dpPreview')" /></label>
-    <img id="dpPreview" style="display:none;width:70px;height:70px;object-fit:cover;border-radius:50%;margin:6px auto;" />
-    <label class="field-label">🪪 12-Digit Aadhaar Number (Fake ID Check)</label>
-    <input type="tel" id="regAadhaarNum" maxlength="12" placeholder="12-digit Aadhaar number" />
-    <label class="field-label">🪪 Aadhaar Card Photo (Auto 70 KB - Sirf Owner Dekhenge)</label>
-    <label class="file-box">📎 Aadhaar Card Photo Khinchein / Chunein<input type="file" id="regAadhaarFile" accept="image/*" onchange="compressAndPreview(this,'aadhaarData','aadhaarPreview')" /></label>
-    <img id="aadhaarPreview" style="display:none;width:100px;height:65px;object-fit:cover;border-radius:8px;margin:6px auto;" />
-    <div id="riderExtraFields" style="display:none;">
-      <label class="field-label">🛵🚗 Gaadi Chunein</label>
-      <select id="regVehicleType"><option value="Bike">🏍 Bike / Scooty (1 Seat)</option><option value="Car">🚗 Car (1 se 6 Seats tak)</option></select>
-      <label class="field-label">🔢 Gaadi Number (Sabko Dikhega - e.g. OD02AB1234)</label>
-      <input type="text" id="regVehicleNo" placeholder="OD02AB1234" style="text-transform:uppercase;" />
-      <label class="field-label">🪪 Driving Licence (DL) Number</label>
-      <input type="text" id="regDlNum" placeholder="OR0220220012345" style="text-transform:uppercase;" />
-      <label class="field-label">🪪 Driving Licence (DL) Photo (Auto 70 KB - Sirf Owner Dekhenge)</label>
-      <label class="file-box">📎 Driving Licence Photo Khinchein / Chunein<input type="file" id="regDlFile" accept="image/*" onchange="compressAndPreview(this,'dlData','dlPreview')" /></label>
-      <img id="dlPreview" style="display:none;width:100px;height:65px;object-fit:cover;border-radius:8px;margin:6px auto;" />
-    </div>
-    <div style="background:#fefce8;border:1px solid #fde047;padding:10px;border-radius:10px;margin-top:12px;font-size:11px;">
-      <strong>📜 No-Force Agreement:</strong> Yeh 100% Free Lift seva hai. Koi kisi ko <strong>paise dene ke liye jabardasti nahi karega</strong>.
-      <div style="margin-top:6px;"><input type="checkbox" id="agreeCheck" /> <label for="agreeCheck"><strong>Main sahmat hoon (I Agree)</strong></label></div>
-    </div>
-    <p id="feeInfoText" style="font-size:12px;font-weight:700;color:#059669;margin-top:8px;">💳 Contribution: ₹0</p>
-    <button type="button" class="btn-primary" onclick="submitRegistration()">✅ Submit & Aage Badhein</button>
-  </div>
-  <div id="dashboardCard" class="card" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <img id="dashDp" class="dp-circle" src="" />
+  <div id="dashCard" class="card" style="display:none;">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+      <div class="row">
+        <img id="dDp" class="dp" src="" />
         <div>
-          <div style="display:flex;align-items:center;gap:4px;">
-            <strong id="dashName" style="font-size:14px;">User</strong>
-            <span id="dashVerifiedBadge" class="badge-pending">⏳ Pending</span>
-          </div>
-          <p id="dashSubInfo" style="font-size:11px;color:#475569;">Role</p>
+          <strong id="dName" style="font-size:14px;">Passenger</strong>
+          <p id="dSub" style="font-size:11px;color:#475569;">Odisha • Free Lift</p>
         </div>
       </div>
-      <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="logoutUser()">Switch</button>
+      <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="logoutPass()">Logout</button>
     </div>
 
-    <button type="button" class="btn-blue" style="width:100%;margin-bottom:10px;" onclick="openOwnerSupportChat()">📩 Owner Se Chat / Photo / QR Dekhein</button>
+    <div id="nightBanner" style="display:none;background:#1e1b4b;color:#fef08a;padding:8px 10px;border-radius:10px;font-size:11px;margin-bottom:8px;font-weight:700;">
+      🌙 Night Safety Mode Active (8 PM – 6 AM): Kripya Family Ko Live Location Zaroor Bhejein!
+    </div>
 
     <div class="tab-row">
-      <button type="button" id="tabLiveBtn" class="tab-btn active" onclick="switchDashTab('live')">⚡ Abhi Chalein (Live Map)</button>
-      <button type="button" id="tabAdvBtn" class="tab-btn" onclick="switchDashTab('advance')">🗓 Advance Inbox (<span id="advCountBadge">0</span>)</button>
+      <button type="button" id="tbBook" class="tab-btn active" onclick="switchTab('book')">🚀 Abhi Lift</button>
+      <button type="button" id="tbAdv" class="tab-btn" onclick="switchTab('adv')">🗓 Advance</button>
+      <button type="button" id="tbNotif" class="tab-btn" onclick="switchTab('notif')">🔔 Alerts (<span id="notifCnt">0</span>)</button>
+      <button type="button" id="tbHist" class="tab-btn" onclick="switchTab('hist')">📜 History</button>
     </div>
 
-    <div id="liveRideSection">
+    <div id="secBook">
+      <div class="row" style="justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:11px;font-weight:700;color:#1e3a8a;">⭐ Daily Route:</span>
+        <div class="row">
+          <button type="button" class="btn-sm" style="background:#dbeafe;color:#1e40af;" onclick="saveDailyRoute()">💾 Save Route</button>
+          <button type="button" class="btn-sm" style="background:#fef3c7;color:#92400e;" onclick="loadDailyRoute()">⚡ Use Saved</button>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:4px;">🟢 Pickup Location (Kahan Se)</label>
+      <input type="text" id="pPickup" list="placesList" placeholder="Current GPS ya jagah likhein" />
+
+      <label class="lbl">🔴 Destination (Kahan Tak Jana Hai)</label>
+      <input type="text" id="pDrop" list="placesList" placeholder="Manzil likhein (e.g. Cuttack, Patia)" />
+
+      <div class="row" style="margin-top:8px;">
+        <div style="flex:1;">
+          <label class="lbl" style="margin-top:0;">🛵 Gaadi Pasand</label>
+          <select id="pVPref"><option value="Any">Koi Bhi (Bike / Car)</option><option value="Bike">🏍 Bike Only</option><option value="Car">🚗 Car Only</option></select>
+        </div>
+        <div style="flex:1;">
+          <label class="lbl" style="margin-top:0;">🛡 Rider Suraksha</label>
+          <select id="pGPref"><option value="Any">All Riders</option><option value="Female">👩 Women-Only Rider</option></select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-blue" onclick="sendRideRequest()">🔔 Abhi Free Lift Request Bhejein</button>
+      <p id="searchTxt" style="display:none;background:#eff6ff;color:#1e3a8a;padding:9px;border-radius:10px;font-size:12px;font-weight:700;margin-top:8px;text-align:center;"></p>
+
+      <div id="activeRideBox" style="display:none;background:#ecfdf5;border:2px solid #10b981;padding:12px;border-radius:12px;margin-top:10px;">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+          <div class="row">
+            <img id="actRiderDp" class="dp" style="border-color:#059669;" src="" />
+            <div>
+              <strong id="actRiderName" style="font-size:13px;color:#065f46;">Rider</strong>
+              <p id="actRiderSub" style="font-size:11px;color:#047857;">Vehicle • ⭐ Rating</p>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <span style="font-size:10px;font-weight:700;">OTP</span><br/>
+            <strong id="actOtp" style="background:#fef08a;padding:3px 8px;border-radius:8px;font-size:15px;">----</strong>
+          </div>
+        </div>
+        <p id="actRoute" style="font-size:12px;margin-bottom:8px;"></p>
+
+        <button type="button" class="btn btn-green" style="margin-top:0;padding:10px;font-size:12px;" onclick="shareFamilyWhatsApp()">📲 Family Ko Live Location & Gaadi No. Bhejein (WhatsApp)</button>
+
+        <div class="row" style="margin-top:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-sm btn-blue" onclick="openSafetyCard()">🪪 Digital Safety Card</button>
+          <button type="button" class="btn-sm btn-amber" onclick="openActiveChat()">💬 Chat / Online Call</button>
+          <button type="button" class="btn-sm btn-red" onclick="openCancelModal()">❌ Cancel</button>
+          <button type="button" class="btn-sm" style="background:#7f1d1d;color:#fff;" onclick="reportWrongRider()">⚠️ Alag Rider/Gaadi</button>
+        </div>
+      </div>
+
       <div id="map"></div>
-      <button type="button" class="btn-blue" style="width:100%;margin-top:8px;" onclick="captureLiveGps(true)">📍 Meri Live GPS Location (Gali/Mohalla) Pakdein</button>
-      <p id="gpsStatusText" style="font-size:11px;color:#059669;margin-top:4px;font-weight:700;">GPS ready...</p>
-
-      <div id="activeRideBox" style="display:none;background:#ecfdf5;border:2px solid #059669;border-radius:12px;padding:12px;margin-top:10px;">
-        <strong style="color:#065f46;font-size:13px;">🚀 Ride Active Hai!</strong>
-        <p id="activePartnerInfo" style="font-size:12px;margin-top:4px;"></p>
-        <p id="activeRouteInfo" style="font-size:11px;color:#1e40af;margin-top:4px;"></p>
-        <div style="background:#fff;padding:8px;border-radius:8px;margin-top:8px;text-align:center;">
-          <span style="font-size:11px;color:#64748b;">4-Digit Ride Start OTP:</span>
-          <strong id="rideOtpDisplay" style="font-size:18px;color:#dc2626;letter-spacing:3px;display:block;">----</strong>
-        </div>
-        <div class="inline-row" style="margin-top:8px;">
-          <button type="button" class="btn-blue" style="flex:1;" onclick="startZeroLeakCall()">📞 Online Call (No Number Leak)</button>
-          <button type="button" class="btn-primary" style="flex:1;margin-top:0;" onclick="openRideChat()">💬 Smart Chat</button>
-        </div>
-        <button type="button" class="btn-danger" style="width:100%;margin-top:8px;" onclick="endCurrentRide()">🏁 Ride Khatam Karein</button>
-      </div>
-
-      <div id="riderControlBox" style="display:none;margin-top:10px;">
-        <div id="riderPendingNotice" style="background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-size:12px;margin-bottom:8px;">
-          ⏳ Aapka Aadhaar aur Driving Licence Owner ke paas approval ke liye bheja gaya hai.
-        </div>
-        <div id="carSeatsBox" style="display:none;margin-bottom:8px;">
-          <label class="field-label">💺 Car Mein Kitni Seats Khali Hain?</label>
-          <select id="carSeatsSelect">
-            <option value="1">1 Seat Khali</option><option value="2">2 Seats Khali</option>
-            <option value="3">3 Seats Khali</option><option value="4">4 Seats Khali</option>
-            <option value="5">5 Seats Khali</option><option value="6">6 Seats Khali</option>
-          </select>
-        </div>
-        <label class="field-label">🟢 Abhi Kahan Se Kahan Ja Rahe Hain? (Optional Route)</label>
-        <div class="inline-row" style="margin-bottom:8px;">
-          <input type="text" id="riderFromInput" list="odishaPlacesList" placeholder="Kahan Se" style="font-size:12px;padding:8px;" />
-          <input type="text" id="riderToInput" list="odishaPlacesList" placeholder="Kahan Tak" style="font-size:12px;padding:8px;" />
-        </div>
-        <button type="button" id="dutyToggleBtn" class="btn-primary" onclick="toggleRiderDuty()">🟢 Duty ON Karein (Ring Alert Chalu)</button>
-      </div>
-
-      <div id="passengerControlBox" style="display:none;margin-top:10px;">
-        <label class="field-label">🟢 Kahan Se (Pickup Gali / Mohalla)</label>
-        <input type="text" id="passPickup" list="odishaPlacesList" placeholder="Pickup location likhein ya GPS pakdein" />
-        <label class="field-label">🔴 Kahan Tak (Destination)</label>
-        <input type="text" id="passDrop" list="odishaPlacesList" placeholder="Kahan jana hai?" />
-        <div class="inline-row" style="margin-top:8px;">
-          <div style="flex:1;">
-            <label class="field-label" style="margin-top:0;">🛵 Gaadi Pasand</label>
-            <select id="passVehiclePref" style="padding:8px;font-size:12px;">
-              <option value="Any">🌐 Bike ya Car</option>
-              <option value="Bike">🏍 Sirf Bike</option>
-              <option value="Car">🚗 Sirf Car</option>
-            </select>
-          </div>
-          <div style="flex:1;">
-            <label class="field-label" style="margin-top:0;">👩 Suraksha Filter</label>
-            <select id="passGenderPref" style="padding:8px;font-size:12px;">
-              <option value="Any">Sabhi Riders</option>
-              <option value="Female">👩 Sirf Female Rider</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn-warning" onclick="sendInstantRequest()">🔔 Aas-Paas Ke Khali Rider Ko Ring Bhejein</button>
-        <div id="searchStatus" style="display:none;margin-top:8px;background:#eff6ff;padding:10px;border-radius:10px;font-size:12px;color:#1e40af;text-align:center;"></div>
-      </div>
+      <button type="button" class="btn" style="background:#e2e8f0;color:#0f172a;font-size:12px;padding:9px;" onclick="getGps(true)">📍 Meri Live GPS Location Refresh Karein</button>
     </div>
 
-    <div id="advanceRideSection" style="display:none;">
-      <div id="passengerAdvanceForm" style="display:none;margin-bottom:12px;">
-        <h4 style="font-size:14px;color:#1e40af;">🗓 Advance Ride Book Karein (1 Hr se 10 Din Baad)</h4>
-        <p style="font-size:11px;color:#64748b;margin-bottom:6px;">Isse rider ko ring disturb nahi karegi—seedha unke Advance Message Box mein jayega.</p>
-        <label class="field-label">🟢 Kahan Se</label>
-        <input type="text" id="advFrom" list="odishaPlacesList" placeholder="Pickup location" />
-        <label class="field-label">🔴 Kahan Tak</label>
-        <input type="text" id="advTo" list="odishaPlacesList" placeholder="Drop location" />
-        <div class="inline-row" style="margin-top:6px;">
-          <div style="flex:1;"><label class="field-label">📅 Date</label><input type="date" id="advDate" /></div>
-          <div style="flex:1;"><label class="field-label">⏰ Time</label><input type="time" id="advTime" /></div>
-        </div>
-        <button type="button" class="btn-primary" onclick="postAdvanceBooking()">📩 Advance Booking Bhejein</button>
+    <div id="secAdv" style="display:none;">
+      <h4 style="font-size:13px;color:#1e3a8a;margin-bottom:6px;">🗓 Advance Lift Booking (1 Ghante se 10 Din Baad)</h4>
+      <label class="lbl">🟢 Kahan Se</label><input type="text" id="advFrom" list="placesList" placeholder="Pickup jagah" />
+      <label class="lbl">🔴 Kahan Tak</label><input type="text" id="advTo" list="placesList" placeholder="Destination jagah" />
+      <div class="row" style="margin-top:8px;">
+        <div style="flex:1;"><label class="lbl" style="margin-top:0;">📅 Date</label><input type="date" id="advDate" /></div>
+        <div style="flex:1;"><label class="lbl" style="margin-top:0;">⏰ Time</label><input type="time" id="advTime" /></div>
       </div>
-      <h4 style="font-size:14px;color:#065f46;margin-bottom:6px;">🔔 Advance Booking Message Box</h4>
-      <div id="advanceInboxList" style="font-size:12px;color:#475569;">Koi advance booking nahi hai.</div>
+      <button type="button" class="btn btn-amber" onclick="bookAdvance()">📅 Advance Booking Bhejein (Bina Ring)</button>
+      <div id="myAdvList" style="margin-top:10px;"></div>
     </div>
+
+    <div id="secNotif" style="display:none;">
+      <h4 style="font-size:13px;color:#1e3a8a;margin-bottom:6px;">🔔 Common Notification Box</h4>
+      <div id="notifListBox" style="font-size:12px;color:#475569;">Koi notification nahi hai</div>
+    </div>
+
+    <div id="secHist" style="display:none;">
+      <h4 style="font-size:13px;color:#1e3a8a;margin-bottom:6px;">📜 Har Ride Ka Poora Details</h4>
+      <div id="histListBox" style="font-size:12px;color:#475569;">Abhi koi ride history nahi hai</div>
+    </div>
+
+    <button type="button" class="btn btn-green" onclick="openSupportChat()">📩 Owner Se Direct Chat / Help</button>
   </div>
-  <datalist id="odishaPlacesList"></datalist>
+  <datalist id="placesList"></datalist>
 </div>
 
-<div class="modal-bg" id="riderRingModal">
-  <div class="modal-box" style="text-align:center;border:4px solid #facc15;">
-    <div style="font-size:14px;font-weight:800;color:#dc2626;">🔔 NAYI FREE LIFT REQUEST!</div>
-    <div class="ring-circle" id="ringCountdownText">30</div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;">
-      <img id="ringPassDp" class="dp-circle" src="" />
-      <div style="text-align:left;"><strong id="ringPassName">Passenger</strong><p id="ringRouteText" style="font-size:12px;color:#334155;"></p></div>
+<div class="modal-bg" id="ratingModal">
+  <div class="modal-box" style="text-align:center;border:3px solid #10b981;">
+    <h3 style="color:#065f46;font-size:16px;">🏁 Ride Complete Ho Gayi!</h3>
+    <p style="font-size:11px;color:#475569;margin:6px 0;">Yeh 100% FREE Lift thi. Agar aap apni khushi se Rider ko <strong>Petrol Sahyog (Tip)</strong> dena chahein toh de sakte hain (Bilkul zaroori nahi hai).</p>
+    <p style="font-size:12px;font-weight:700;margin-top:8px;">Rider Ko Rating & Feedback Dein:</p>
+    <div style="margin:6px 0;">
+      <button type="button" class="star-btn" onclick="setStars(1)">⭐</button>
+      <button type="button" class="star-btn" onclick="setStars(2)">⭐</button>
+      <button type="button" class="star-btn" onclick="setStars(3)">⭐</button>
+      <button type="button" class="star-btn" onclick="setStars(4)">⭐</button>
+      <button type="button" class="star-btn" onclick="setStars(5)">⭐</button>
     </div>
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button type="button" class="btn-primary" style="margin-top:0;" onclick="acceptIncomingRing()">✅ Accept</button>
-      <button type="button" class="btn-danger" style="flex:1;" onclick="ignoreIncomingRing()">✖ Ignore</button>
+    <p id="starTxt" style="font-size:12px;font-weight:800;color:#d97706;">5 / 5 Stars</p>
+    <input type="text" id="feedbackInp" placeholder="Rider ka vyavahar kaisa tha? Likhein..." style="margin:8px 0;" />
+    <button type="button" class="btn btn-green" style="margin-top:0;" onclick="submitRating()">✅ Submit Rating</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="cancelModal">
+  <div class="modal-box">
+    <h3 style="font-size:15px;color:#dc2626;margin-bottom:8px;">❌ Ride Cancel Karne Ki Wajah Chunein</h3>
+    <select id="cancelReasonSel" style="margin-bottom:8px;">
+      <option value="Plan cancel ho gaya / ab nahi jana hai">Plan cancel ho gaya / ab nahi jana hai</option>
+      <option value="Rider bahut door hai / zyada time lag raha hai">Rider bahut door hai / zyada time lag raha hai</option>
+      <option value="Galti se book ho gaya tha">Galti se book ho gaya tha</option>
+      <option value="Doosri gaadi mil gayi">Doosri gaadi mil gayi</option>
+      <option value="Other">Koi aur wajah (Neeche likhein)</option>
+    </select>
+    <input type="text" id="cancelCustomTxt" placeholder="Optional: reason likhein..." style="margin-bottom:10px;" />
+    <div class="row">
+      <button type="button" class="btn btn-red" style="margin-top:0;" onclick="confirmPassCancel()">Confirm Cancel</button>
+      <button type="button" class="btn" style="margin-top:0;background:#e2e8f0;" onclick="document.getElementById('cancelModal').style.display='none'">Wapas</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="safetyCardModal" onclick="this.style.display='none'">
+  <div class="modal-box" style="text-align:center;border:3px solid #2563eb;">
+    <h3 style="color:#1e3a8a;font-size:15px;">🪪 Digital Community Lift Pass</h3>
+    <p style="font-size:11px;color:#059669;font-weight:700;margin:4px 0;">100% FREE Non-Commercial Community Lift • Odisha</p>
+    <div id="safetyCardBody" style="font-size:12px;text-align:left;background:#f8fafc;padding:10px;border-radius:10px;margin-top:6px;"></div>
   </div>
 </div>
 
 <div class="modal-bg" id="chatModal">
   <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="font-size:15px;color:#065f46;" id="chatHeaderTitle">💬 Chat</h3>
-      <button type="button" onclick="closeChatModal()" style="background:#e2e8f0;border:none;padding:5px 10px;border-radius:8px;font-weight:800;">✕</button>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+      <strong id="chatHeader" style="font-size:14px;">💬 Chat</strong>
+      <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="document.getElementById('chatModal').style.display='none'">✕</button>
     </div>
-    <div class="chat-box" id="chatMessagesBox"></div>
-    <div style="display:flex;gap:6px;margin-bottom:6px;">
-      <label class="file-box" style="flex:1;padding:6px;font-size:11px;margin-top:0;">📷 Live Photo<input type="file" accept="image/*" capture="environment" onchange="sendChatMedia(this,'image')" /></label>
-      <label class="file-box" style="flex:1;padding:6px;font-size:11px;margin-top:0;">🎥 Live Video<input type="file" accept="video/*" capture="environment" onchange="sendChatMedia(this,'video')" /></label>
-      <label class="file-box" style="flex:1;padding:6px;font-size:11px;margin-top:0;">📎 Gallery / QR<input type="file" accept="image/*,video/*" onchange="sendChatMedia(this,'auto')" /></label>
+    <div class="chat-box" id="chatMsgsBox"></div>
+    <div class="row" style="margin-bottom:6px;">
+      <label class="file-box" style="flex:1;padding:6px;font-size:11px;">📷 Live Photo<input type="file" accept="image/*" capture="environment" onchange="sendMediaMsg(this)" /></label>
+      <label class="file-box" style="flex:1;padding:6px;font-size:11px;">📎 Gallery/QR<input type="file" accept="image/*" onchange="sendMediaMsg(this)" /></label>
     </div>
-    <div class="inline-row">
-      <input type="text" id="chatInput" placeholder="Message likhein..." />
-      <button type="button" onclick="sendChatMsg()" style="background:#059669;color:#fff;border:none;padding:11px 14px;border-radius:10px;font-weight:800;">Send</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="zoomModal" onclick="this.style.display='none'">
-  <div class="modal-box" style="text-align:center;background:#0f172a;color:#fff;">
-    <p style="font-size:11px;margin-bottom:8px;">🔍 Screen par tap karke band karein (Phone memory mein save nahi hoga)</p>
-    <img id="zoomedImg" src="" style="width:100%;border-radius:10px;" />
-  </div>
-</div>
-
-<div class="modal-bg" id="pinModal">
-  <div class="modal-box" style="text-align:center;">
-    <h3 style="margin-bottom:6px;">🔐 Owner Secret Access</h3>
-    <p style="font-size:11px;color:#64748b;margin-bottom:10px;">10-Character Password Dalein</p>
-    <input type="password" id="ownerPinInput" maxlength="10" placeholder="10-Digit Password" style="text-align:center;letter-spacing:2px;" />
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button type="button" class="btn-primary" style="margin-top:0;" onclick="checkOwnerPin()">Unlock</button>
-      <button type="button" class="btn-danger" style="flex:1;" onclick="closePinModal()">Cancel</button>
+    <div class="row">
+      <input type="text" id="chatMsgInp" placeholder="Message likhein..." />
+      <button type="button" class="btn-sm btn-blue" style="padding:11px 14px;" onclick="sendTextMsg()">Send</button>
     </div>
   </div>
 </div>
@@ -439,690 +301,324 @@
 const DB_URL = "https://firebasedatabase.app";
 const DEFAULT_DP = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23cbd5e1'/><circle cx='50' cy='38' r='18' fill='%2364748b'/><path d='M20 88c5-20 55-20 60 0' fill='%2364748b'/></svg>";
 
-let savedPin = "Odisha2026", autoApprove = false, loginFee = 0, walletBalance = 0;
-let ngoLogs = [], usersMap = {}, blacklistMap = {}, rideRequests = {}, advanceBookings = {}, sosAlerts = {}, chatsMap = {};
-let currentUser = JSON.parse(localStorage.getItem("csc_user") || "null");
-let pendingRole = "Passenger", isOwnerUnlocked = false, currentLang = "hi";
-let tempImgs = { dpData: "", aadhaarData: "", dlData: "" };
-let map = null, userMarker = null, otherMarkers = [], myLat = 20.2961, myLng = 85.8245, myAddress = "Bhubaneswar, Odisha";
-let tapCount = 0, tapTimer = null, ringInterval = null, activeRingId = null, activeChatRoom = "support_guest", lastChatCount = 0;
+let usersMap = {}, blacklistMap = {}, rideRequests = {}, advanceBookings = {}, chatsMap = {};
+let loginFee = 0, walletBalance = 0, lang = "hi";
+let me = JSON.parse(localStorage.getItem("od_deb_pass") || "null");
+let imgs = { dp: "", aadhaar: "" };
+let map = null, myPin = null, livePins = [], myLat = 20.2961, myLng = 85.8245, myAddr = "Bhubaneswar, Odisha";
+let activeRide = null, rateReqId = null, selectedStars = 5, chatRoom = "", lastNotifCount = 0;
 
-const odishaPlaces = [
-  "Bomikhal (BBSR)", "Rasulgarh (BBSR)", "Master Canteen (BBSR)", "Patia (BBSR)", "Jaydev Vihar (BBSR)",
-  "Khandagiri (BBSR)", "Baramunda (BBSR)", "Nayapalli (BBSR)", "Infocity (BBSR)", "Tamando (BBSR)",
-  "Saheed Nagar (BBSR)", "Kalpana Square (BBSR)", "Hanspal (BBSR)", "Phulnakhara", "AIIMS Hospital (BBSR)",
-  "Chandrasekharpur (BBSR)", "Old Town (BBSR)", "Mancheswar (BBSR)", "Acharya Vihar (BBSR)", "CRP Square (BBSR)",
-  "Unit-1 Market (BBSR)", "SUM Hospital (BBSR)", "AMRI Hospital (BBSR)", "Damana Square (BBSR)",
-  "Trisulia", "CDA Sector-6 Cuttack", "Badambadi Cuttack", "Buxi Bazar Cuttack", "SCB Medical Cuttack",
-  "Puri Grand Road", "Khordha", "Jatni", "Berhampur", "Rourkela", "Sambalpur", "Balasore", "Bhadrak",
-  "Jajpur", "Angul", "Dhenkanal", "Keonjhar", "Baripada", "Jharsuguda", "Koraput", "Rayagada", "Bolangir"
-];
+const places = ["Baramunda (BBSR)","Rasulgarh (BBSR)","Bomikhal (BBSR)","Master Canteen (BBSR)","Patia (BBSR)","Jaydev Vihar (BBSR)","Khandagiri (BBSR)","Vani Vihar (BBSR)","Nayapalli (BBSR)","Infocity (BBSR)","Saheed Nagar (BBSR)","Kalpana Square (BBSR)","Hanspal (BBSR)","Phulnakhara","AIIMS (BBSR)","Trisulia","Badambadi Cuttack","CDA Cuttack","SCB Medical Cuttack","Puri","Khordha","Jatni","Berhampur","Rourkela","Sambalpur","Balasore"];
 
-function fillPlacesList() {
-  const dl = document.getElementById("odishaPlacesList");
-  if (dl) dl.innerHTML = odishaPlaces.map(p => `<option value="${p}">`).join("");
-}
+async function dbGet(p) { try { const r = await fetch(`${DB_URL}/${p}.json`); return await r.json(); } catch (e) { return null; } }
+async function dbPut(p, d) { try { await fetch(`${DB_URL}/${p}.json`, { method: "PUT", body: JSON.stringify(d) }); } catch (e) {} }
+async function dbPatch(p, d) { try { await fetch(`${DB_URL}/${p}.json`, { method: "PATCH", body: JSON.stringify(d) }); } catch (e) {} }
 
-function playBeep(freq = 880, dur = 0.25) {
+function playNotifSound() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = freq;
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start();
-    setTimeout(() => { osc.stop(); ctx.close(); }, dur * 1000);
+    [660, 880].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.16); o.stop(ctx.currentTime + i * 0.16 + 0.18);
+    });
   } catch (e) {}
 }
 
-function toggleLanguage() {
-  currentLang = currentLang === "hi" ? "or" : "hi";
-  document.getElementById("langToggleBtn").innerText = currentLang === "hi" ? "ଓଡ଼ିଆ" : "हिंदी/EN";
-  if (currentLang === "or") {
-    document.getElementById("txtTopBanner").innerText = "🛡 ସାରା ଓଡ଼ିଶା ମାଗଣା ଲିଫ୍ଟ • ନମ୍ବର ଲିକ୍ ହେବ ନାହିଁ";
-    document.getElementById("txtSubTitle").innerText = "ଓଡ଼ିଶା ଲାଇଭ୍ ମ୍ୟାପ୍ • ସୁରକ୍ଷିତ ଯାତ୍ରା";
-    document.getElementById("txtJoinHeading").innerText = "ଆପଣ କିପରି ଯୋଡ଼ି ହେବାକୁ ଚାହୁଁଛନ୍ତି?";
-    document.getElementById("txtRoleRider").innerText = "ମୁଁ ରାଇଡର (ଲିଫ୍ଟ ଦେବି)";
-    document.getElementById("txtRolePass").innerText = "ମୁଁ ଯାତ୍ରୀ (ଲିଫ୍ଟ ଦରକାର)";
-  } else {
-    document.getElementById("txtTopBanner").innerText = "🛡 All Odisha Free Lift • Zero Number Leak";
-    document.getElementById("txtSubTitle").innerText = "Odisha Live Map • Safe Community Ride";
-    document.getElementById("txtJoinHeading").innerText = "Aap Kis Roop Mein Judna Chahte Hain?";
-    document.getElementById("txtRoleRider").innerText = "Main Rider Hoon";
-    document.getElementById("txtRolePass").innerText = "Main Passenger Hoon";
-  }
+function toggleLang() {
+  lang = lang === "hi" ? "or" : "hi";
+  document.getElementById("langBtn").innerText = lang === "hi" ? "ଓଡ଼ିଆ" : "हिंदी/EN";
+  document.getElementById("topBanner").innerText = lang === "or" ? "🛡 Od-Deb-Passenger • 100% ମାଗଣା ଲିଫ୍ଟ" : "🛡 Od-Deb-Passenger • 100% Free Lift";
 }
-
-function compressAndPreview(input, key, previewId) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const img = new Image();
-    img.onload = function() {
-      const canvas = document.createElement("canvas");
-      const maxW = 550;
-      const scale = Math.min(1, maxW / img.width);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const compressed = canvas.toDataURL("image/jpeg", 0.52);
-      tempImgs[key] = compressed;
-      const prev = document.getElementById(previewId);
-      if (prev) { prev.src = compressed; prev.style.display = "block"; }
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function openZoom(src) {
-  if (!src) return;
-  document.getElementById("zoomedImg").src = src;
-  document.getElementById("zoomModal").style.display = "flex";
-}
-
-function shareAppLink() {
-  const url = window.location.href;
-  const msg = "🛵🚗 Chalo Sath Chalte Hai - Odisha Free Bike/Car Lift App! Bilkul Free (₹0) lift lein ya dein: " + url;
-  if (navigator.share) navigator.share({ title: "Chalo Sath Chalte Hai", text: msg, url });
-  else window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
-}
-async function dbGet(path) {
-  try { const r = await fetch(`${DB_URL}/${path}.json`); return await r.json(); } catch (e) { return null; }
-}
-async function dbPut(path, data) {
-  try { await fetch(`${DB_URL}/${path}.json`, { method: "PUT", body: JSON.stringify(data) }); } catch (e) {}
-}
-async function dbPatch(path, data) {
-  try { await fetch(`${DB_URL}/${path}.json`, { method: "PATCH", body: JSON.stringify(data) }); } catch (e) {}
-}
-async function dbDelete(path) {
-  try { await fetch(`${DB_URL}/${path}.json`, { method: "DELETE" }); } catch (e) {}
-}
-
-function secretOwnerTap() {
-  tapCount++; clearTimeout(tapTimer);
-  tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
-  if (tapCount >= 5) { tapCount = 0; document.getElementById("pinModal").style.display = "flex"; }
-}
-function closePinModal() { document.getElementById("pinModal").style.display = "none"; }
-function checkOwnerPin() {
-  const val = document.getElementById("ownerPinInput").value.trim();
-  if (val === savedPin) {
-    isOwnerUnlocked = true; closePinModal();
-    document.getElementById("ownerPanel").style.display = "block";
-    renderOwnerPanel();
-  } else { alert("Galat Owner Password!"); }
-}
-function lockOwnerPanel() { isOwnerUnlocked = false; document.getElementById("ownerPanel").style.display = "none"; }
-async function changeOwnerPin() {
-  const np = document.getElementById("newOwnerPinInput").value.trim();
-  if (np.length !== 10) return alert("Password exact 10 characters ka hona chahiye!");
-  savedPin = np; await dbPatch("settings", { ownerPin: savedPin });
-  alert("Owner Password update ho gaya!");
-}
-async function toggleAutoApprove() {
-  autoApprove = !autoApprove;
-  await dbPatch("settings", { autoApprove });
-  renderOwnerPanel();
-}
-async function changeLoginFee() {
-  loginFee = Number(document.getElementById("loginFeeSelect").value || 0);
-  await dbPatch("settings", { loginFee });
-  document.getElementById("feeInfoText").innerText = `💳 Contribution: ₹${loginFee}`;
-}
-async function recordNgoTransfer() {
-  const note = document.getElementById("ngoNoteInput").value.trim();
-  if (!note) return;
-  ngoLogs.unshift({ text: note, time: new Date().toLocaleString() });
-  await dbPut("ngoLogs", ngoLogs.slice(0, 20));
-  document.getElementById("ngoNoteInput").value = "";
-  renderOwnerPanel();
-}
-
-function openLoginForm(role) {
-  pendingRole = role;
-  document.getElementById("roleSelectCard").style.display = "none";
-  document.getElementById("loginCard").style.display = "block";
-  document.getElementById("loginTitle").innerText = role === "Rider" ? "🛵 Rider Registration (Free Lift)" : "🙋 Passenger Registration";
-  document.getElementById("riderExtraFields").style.display = role === "Rider" ? "block" : "none";
-  document.getElementById("feeInfoText").innerText = `💳 Contribution: ₹${loginFee}`;
-}
-function backToRoles() {
-  document.getElementById("loginCard").style.display = "none";
-  document.getElementById("roleSelectCard").style.display = "block";
-}
-
-async function submitRegistration() {
-  const name = document.getElementById("regName").value.trim();
-  const gender = document.getElementById("regGender").value;
-  const mobile = document.getElementById("regMobile").value.trim();
-  const aadhaarNum = document.getElementById("regAadhaarNum").value.trim();
-  const vType = document.getElementById("regVehicleType").value;
-  const vNo = document.getElementById("regVehicleNo").value.trim().toUpperCase();
-  const dlNum = document.getElementById("regDlNum").value.trim().toUpperCase();
-
-  if (!name || !/^\d{10}$/.test(mobile)) return alert("Sahi Naam aur 10-digit Mobile Number dalein!");
-  if (!/^\d{12}$/.test(aadhaarNum)) return alert("Fake ID Check: Kripya 12-digit sahi Aadhaar Number dalein!");
-  if (!tempImgs.dpData || !tempImgs.aadhaarData) return alert("Live Selfie (DP) aur Aadhaar Card Photo zaroori hai!");
-  if (pendingRole === "Rider" && (!vNo || dlNum.length < 6 || !tempImgs.dlData)) return alert("Rider ke liye Gaadi No., DL No., aur DL Photo zaroori hai!");
-  if (!document.getElementById("agreeCheck").checked) return alert("Kripya No-Force Agreement par tick karein!");
-
-  const allBlocked = Object.values(blacklistMap || {});
-  const isBlocked = allBlocked.some(b => b.mobile === mobile || b.aadhaar === aadhaarNum || (vNo && b.vehicle === vNo));
-  if (isBlocked) return alert("🚫 Aapka Mobile, Aadhaar ya Gaadi Number Owner dwara Permanent Block kiya gaya hai!");
-
-  const uid = "u_" + mobile;
-  const existing = usersMap[uid] || {};
-  const userObj = {
-    uid, name, gender, mobile, aadhaarNum, role: pendingRole,
-    dp: tempImgs.dpData, aadhaarImg: tempImgs.aadhaarData,
-    vehicleType: pendingRole === "Rider" ? vType : "",
-    vehicleNo: pendingRole === "Rider" ? vNo : "",
-    dlNum: pendingRole === "Rider" ? dlNum : "",
-    dlImg: pendingRole === "Rider" ? tempImgs.dlData : "",
-    approved: pendingRole === "Passenger" ? true : (existing.approved || autoApprove),
-    onDuty: false, seats: vType === "Car" ? 3 : 1,
-    lat: myLat, lng: myLng, liveAddress: myAddress,
-    fromLoc: "", toLoc: "", statusText: "Waiting"
-  };
-
-  if (loginFee > 0 && !existing.uid) {
-    walletBalance += loginFee;
-    await dbPatch("settings", { walletBalance });
-  }
-  await dbPut(`users/${uid}`, userObj);
-  currentUser = userObj;
-  localStorage.setItem("csc_user", JSON.stringify(currentUser));
-  showDashboard();
-}
-
-function showDashboard() {
-  document.getElementById("roleSelectCard").style.display = "none";
-  document.getElementById("loginCard").style.display = "none";
-  document.getElementById("dashboardCard").style.display = "block";
-  document.getElementById("dashDp").src = currentUser.dp || DEFAULT_DP;
-  document.getElementById("dashName").innerText = currentUser.name;
-  document.getElementById("dashSubInfo").innerText = currentUser.role === "Rider"
-    ? `🛵 ${currentUser.vehicleType} • ${currentUser.vehicleNo}`
-    : `🙋 Passenger (${currentUser.gender})`;
-
-  const badge = document.getElementById("dashVerifiedBadge");
-  if (currentUser.approved) { badge.className = "badge-verified"; badge.innerText = "✔ Verified"; }
-  else { badge.className = "badge-pending"; badge.innerText = "⏳ Pending"; }
-
-  const isRider = currentUser.role === "Rider";
-  document.getElementById("riderControlBox").style.display = isRider ? "block" : "none";
-  document.getElementById("passengerControlBox").style.display = isRider ? "none" : "block";
-  document.getElementById("passengerAdvanceForm").style.display = isRider ? "none" : "block";
-  if (isRider) {
-    document.getElementById("riderPendingNotice").style.display = currentUser.approved ? "none" : "block";
-    document.getElementById("carSeatsBox").style.display = currentUser.vehicleType === "Car" ? "block" : "none";
-  }
-  initMap();
-  captureLiveGps(false);
-}
-
-function logoutUser() {
-  localStorage.removeItem("csc_user"); currentUser = null;
-  document.getElementById("dashboardCard").style.display = "none";
-  document.getElementById("roleSelectCard").style.display = "block";
-}
-function initMap() {
-  if (map) { setTimeout(() => map.invalidateSize(), 200); return; }
-  map = L.map("map").setView([myLat, myLng], 14);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "Odisha Map" }).addTo(map);
-  userMarker = L.marker([myLat, myLng]).addTo(map).bindPopup("📍 Aap Yahan Hain");
-}
-
-function captureLiveGps(showAlert) {
-  if (!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(async pos => {
-    myLat = pos.coords.latitude; myLng = pos.coords.longitude;
-    if (map && userMarker) { userMarker.setLatLng([myLat, myLng]); map.setView([myLat, myLng], 15); }
-    try {
-      const res = await fetch(`https://openstreetmap.org{myLat}&lon=${myLng}`);
-      const data = await res.json();
-      myAddress = (data.display_name || "Odisha").split(",").slice(0, 3).join(", ");
-    } catch (e) { myAddress = `${myLat.toFixed(4)}, ${myLng.toFixed(4)}`; }
-    document.getElementById("gpsStatusText").innerText = "📍 Live Location: " + myAddress;
-    if (currentUser) {
-      currentUser.lat = myLat; currentUser.lng = myLng; currentUser.liveAddress = myAddress;
-      await dbPatch(`users/${currentUser.uid}`, { lat: myLat, lng: myLng, liveAddress: myAddress });
-    }
-    if (showAlert) alert("Live GPS Location update ho gayi: " + myAddress);
-  });
-}
-
-function switchDashTab(tab) {
-  document.getElementById("tabLiveBtn").classList.toggle("active", tab === "live");
-  document.getElementById("tabAdvBtn").classList.toggle("active", tab === "advance");
-  document.getElementById("liveRideSection").style.display = tab === "live" ? "block" : "none";
-  document.getElementById("advanceRideSection").style.display = tab === "advance" ? "block" : "none";
-}
-
-async function toggleRiderDuty() {
-  if (!currentUser.approved) return alert("Pehle Owner aapka Aadhaar aur DL approve karenge!");
-  currentUser.onDuty = !currentUser.onDuty;
-  currentUser.seats = Number(document.getElementById("carSeatsSelect").value || 1);
-  currentUser.fromLoc = document.getElementById("riderFromInput").value.trim() || myAddress;
-  currentUser.toLoc = document.getElementById("riderToInput").value.trim() || "Any Route";
-  currentUser.statusText = currentUser.onDuty ? "Duty ON (Khali Hai)" : "Off Duty";
-  await dbPatch(`users/${currentUser.uid}`, currentUser);
-  const btn = document.getElementById("dutyToggleBtn");
-  btn.innerText = currentUser.onDuty ? "🔴 Duty OFF Karein (Abhi ON Hai)" : "🟢 Duty ON Karein (Ring Alert Chalu)";
-  btn.style.background = currentUser.onDuty ? "#dc2626" : "#059669";
-}
-
-async function sendInstantRequest() {
-  const pickup = document.getElementById("passPickup").value.trim() || myAddress;
-  const drop = document.getElementById("passDrop").value.trim();
-  const vPref = document.getElementById("passVehiclePref").value;
-  const gPref = document.getElementById("passGenderPref").value;
-  if (!drop) return alert("Kahan tak jana hai (Destination) likhein!");
-
-  const riders = Object.values(usersMap || {}).filter(u =>
-    u.role === "Rider" && u.approved && u.onDuty &&
-    (vPref === "Any" || u.vehicleType === vPref) &&
-    (gPref === "Any" || u.gender === gPref)
-  );
-  if (!riders.length) return alert("Abhi is filter mein koi khali rider duty par nahi hai!");
-
-  const reqId = "req_" + Date.now();
-  const otp = Math.floor(1000 + Math.random() * 9000);
-  await dbPut(`rideRequests/${reqId}`, {
-    reqId, passUid: currentUser.uid, passName: currentUser.name, passDp: currentUser.dp,
-    pickup, drop, vPref, gPref, otp, status: "ringing", targetRiderUid: riders[0].uid,
-    triedRiders: [riders[0].uid], createdAt: Date.now()
-  });
-  await dbPatch(`users/${currentUser.uid}`, { fromLoc: pickup, toLoc: drop, statusText: "Rider Dhoondh Rahe Hain" });
-  document.getElementById("searchStatus").style.display = "block";
-  document.getElementById("searchStatus").innerText = `🔔 ${riders[0].name} ko 30-second ring bheji gayi hai...`;
-}
-
-function startRingPopup(req) {
-  if (activeRingId === req.reqId) return;
-  activeRingId = req.reqId;
-  document.getElementById("ringPassDp").src = req.passDp || DEFAULT_DP;
-  document.getElementById("ringPassName").innerText = req.passName;
-  document.getElementById("ringRouteText").innerText = `🟢 ${req.pickup} ➔ 🔴 ${req.drop}`;
-  document.getElementById("riderRingModal").style.display = "flex";
-  let sec = 30;
-  document.getElementById("ringCountdownText").innerText = sec;
-  clearInterval(ringInterval);
-  ringInterval = setInterval(async () => {
-    sec--; playBeep(950, 0.2);
-    document.getElementById("ringCountdownText").innerText = sec;
-    if (sec <= 0) { clearInterval(ringInterval); await forwardOrCancelRing(req); }
-  }, 1000);
-}
-
-async function forwardOrCancelRing(req) {
-  document.getElementById("riderRingModal").style.display = "none";
-  activeRingId = null;
-  const tried = req.triedRiders || [];
-  const nextRider = Object.values(usersMap || {}).find(u =>
-    u.role === "Rider" && u.approved && u.onDuty && !tried.includes(u.uid) &&
-    (req.vPref === "Any" || u.vehicleType === req.vPref) &&
-    (req.gPref === "Any" || u.gender === req.gPref)
-  );
-  if (nextRider) {
-    tried.push(nextRider.uid);
-    await dbPatch(`rideRequests/${req.reqId}`, { targetRiderUid: nextRider.uid, triedRiders: tried });
-  } else {
-    await dbPatch(`rideRequests/${req.reqId}`, { status: "timeout" });
-  }
-}
-
-async function acceptIncomingRing() {
-  clearInterval(ringInterval);
-  document.getElementById("riderRingModal").style.display = "none";
-  const req = rideRequests[activeRingId];
-  if (!req) return;
-  await dbPatch(`rideRequests/${req.reqId}`, {
-    status: "accepted", riderUid: currentUser.uid, riderName: currentUser.name,
-    riderDp: currentUser.dp, riderVehicle: `${currentUser.vehicleType} (${currentUser.vehicleNo})`
-  });
-  await dbPatch(`users/${currentUser.uid}`, { fromLoc: req.pickup, toLoc: req.drop, statusText: "On Ride (Raste Mein)" });
-  await dbPatch(`users/${req.passUid}`, { statusText: "On Ride (Raste Mein)" });
-}
-async function ignoreIncomingRing() {
-  clearInterval(ringInterval);
-  const req = rideRequests[activeRingId];
-  if (req) await forwardOrCancelRing(req);
-}
-
-function getMyActiveRide() {
-  if (!currentUser) return null;
-  return Object.values(rideRequests || {}).find(r =>
-    r.status === "accepted" && (r.passUid === currentUser.uid || r.riderUid === currentUser.uid)
-  );
-}
-async function endCurrentRide() {
-  const r = getMyActiveRide();
-  if (!r) return;
-  await dbPatch(`rideRequests/${r.reqId}`, { status: "completed" });
-  await dbPatch(`users/${r.riderUid}`, { statusText: "Duty ON (Khali Hai)", fromLoc: "", toLoc: "" });
-  await dbPatch(`users/${r.passUid}`, { statusText: "Ride Completed", fromLoc: "", toLoc: "" });
-  document.getElementById("activeRideBox").style.display = "none";
-}
-
-function startZeroLeakCall(customRoom) {
-  const r = getMyActiveRide();
-  const room = customRoom || (r ? `OdishaFreeLift_${r.reqId}` : "OdishaFreeLift_OwnerCall");
-  window.open(`https://jit.si{room}#config.prejoinPageEnabled=false`, "_blank");
-}
-
-function openRideChat() {
-  const r = getMyActiveRide();
-  if (!r) return;
-  activeChatRoom = `ride_${r.reqId}`;
-  document.getElementById("chatHeaderTitle").innerText = "💬 Ride Smart Chat (Encrypted)";
-  document.getElementById("chatModal").style.display = "flex";
-  renderChatMessages();
-}
-function openOwnerSupportChat() {
-  activeChatRoom = currentUser ? `support_${currentUser.uid}` : "support_guest_" + (localStorage.getItem("csc_gid") || Date.now());
-  if (!currentUser) localStorage.setItem("csc_gid", activeChatRoom.replace("support_guest_", ""));
-  document.getElementById("chatHeaderTitle").innerText = "📩 Owner Direct Support (Photo / QR / Video)";
-  document.getElementById("chatModal").style.display = "flex";
-  renderChatMessages();
-}
-function openAdminChatRoom(room, title) {
-  activeChatRoom = room;
-  document.getElementById("chatHeaderTitle").innerText = title;
-  document.getElementById("chatModal").style.display = "flex";
-  renderChatMessages();
-}
-function closeChatModal() { document.getElementById("chatModal").style.display = "none"; }
-
-async function sendChatMsg() {
-  const inp = document.getElementById("chatInput");
-  const txt = inp.value.trim();
-  if (!txt) return;
-  inp.value = "";
-  const sender = isOwnerUnlocked ? "👑 Owner" : (currentUser ? `${currentUser.name} (${currentUser.role})` : "Guest User");
-  await dbPut(`chats/${activeChatRoom}/${Date.now()}`, { sender, text: txt, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-}
-function sendChatMedia(input, type) {
-  const file = input.files[0];
-  if (!file) return;
-  if (file.size > 4 * 1024 * 1024) return alert("Video/Photo 4MB se chhoti rakhein!");
-  const isVid = type === "video" || file.type.startsWith("video/");
-  const reader = new FileReader();
-  reader.onload = async function(e) {
-    const sender = isOwnerUnlocked ? "👑 Owner" : (currentUser ? `${currentUser.name} (${currentUser.role})` : "Guest User");
-    await dbPut(`chats/${activeChatRoom}/${Date.now()}`, {
-      sender, media: e.target.result, isVideo: isVid,
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    });
-  };
-  reader.readAsDataURL(file);
-}
-function renderChatMessages() {
-  const box = document.getElementById("chatMessagesBox");
-  const msgs = Object.values(chatsMap[activeChatRoom] || {});
-  if (msgs.length > lastChatCount && lastChatCount !== 0) playBeep(750, 0.25);
-  lastChatCount = msgs.length;
-  box.innerHTML = msgs.map(m => {
-    const me = (isOwnerUnlocked && m.sender === "👑 Owner") || (currentUser && m.sender.startsWith(currentUser.name));
-    let mediaHtml = "";
-    if (m.media) {
-      mediaHtml = m.isVideo
-        ? `<video src="${m.media}" controls style="max-width:100%;border-radius:8px;margin-top:4px;"></video>`
-        : `<img src="${m.media}" onclick="openZoom(this.src)" style="max-width:100%;border-radius:8px;margin-top:4px;cursor:zoom-in;" />`;
-    }
-    return `<div class="msg-bubble ${me ? "msg-me" : "msg-other"}"><strong>${m.sender}</strong> <span style="font-size:9px;opacity:0.7;">${m.time}</span><div>${m.text || ""}</div>${mediaHtml}</div>`;
-  }).join("") || "<p style='text-align:center;color:#94a3b8;font-size:11px;'>Koi message nahi hai...</p>";
-  box.scrollTop = box.scrollHeight;
-}
-
-async function postAdvanceBooking() {
-  const from = document.getElementById("advFrom").value.trim() || myAddress;
-  const to = document.getElementById("advTo").value.trim();
-  const date = document.getElementById("advDate").value;
-  const time = document.getElementById("advTime").value;
-  if (!to || !date || !time) return alert("Kahan tak, Date aur Time sab bharein!");
-  const id = "adv_" + Date.now();
-  await dbPut(`advanceBookings/${id}`, { id, passName: currentUser.name, passDp: currentUser.dp, from, to, date, time, status: "Open" });
-  alert("Advance Booking bhej di gayi! Rider ke Advance Box mein bina ring disturb kiye dikhegi.");
-}
-
-async function triggerAppSOS() {
-  const who = currentUser ? `${currentUser.name} (${currentUser.role} • ${currentUser.vehicleNo || "Passenger"})` : "Guest User";
-  await dbPut(`sosAlerts/sos_${Date.now()}`, { who, address: myAddress, lat: myLat, lng: myLng, time: new Date().toLocaleTimeString() });
-  playBeep(1200, 0.6);
-  alert("🚨 EMERGENCY SOS ALERT Owner Panel par bhej diya gaya hai! Turant madad ke liye 112 par bhi call kar sakte hain.");
-}
-
-async function ownerApproveUser(uid, state) { await dbPatch(`users/${uid}`, { approved: state }); }
-async function ownerBlockUser(uid) {
-  const u = usersMap[uid];
-  if (!u || !confirm(`Kya aap ${u.name} ko Permanent Block karna chahte hain?`)) return;
-  await dbPut(`blacklist/${uid}`, { uid, name: u.name, mobile: u.mobile, aadhaar: u.aadhaarNum, vehicle: u.vehicleNo || "" });
-  await dbDelete(`users/${uid}`);
-}
-async function ownerUnblockUser(uid) {
-  await dbDelete(`blacklist/${uid}`);
-  alert("User ko Unblock kar diya gaya hai! Ab wo dubara login kar sakte hain.");
-}
-
-function renderOwnerPanel() {
-  if (!isOwnerUnlocked) return;
-  const allUsers = Object.values(usersMap || {});
-  document.getElementById("totalRidersCount").innerText = allUsers.filter(u => u.role === "Rider").length;
-  document.getElementById("totalPassengersCount").innerText = allUsers.filter(u => u.role === "Passenger").length;
-  document.getElementById("ownerWalletText").innerText = `₹${walletBalance}`;
-  document.getElementById("autoApproveBtn").innerText = autoApprove ? "ON" : "OFF";
-  document.getElementById("loginFeeSelect").value = String(loginFee);
-  document.getElementById("ngoLogsList").innerHTML = (ngoLogs || []).map(l => `<div>• ${l.text} (${l.time})</div>`).join("");
-
-  const sosArr = Object.values(sosAlerts || {});
-  document.getElementById("ownerSosBox").style.display = sosArr.length ? "block" : "none";
-  document.getElementById("ownerSosList").innerHTML = sosArr.map(s =>
-    `<div style="margin-bottom:4px;">🚨 <strong>${s.who}</strong> @ ${s.address} (${s.time}) <a href="https://google.com{s.lat},${s.lng}" target="_blank">📍 Map</a></div>`
-  ).join("");
-
-  document.getElementById("ownerUsersVaultList").innerHTML = allUsers.map(u => `
-    <div style="border-bottom:1px solid #cbd5e1;padding:8px 0;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <img src="${u.dp || DEFAULT_DP}" class="dp-circle" onclick="openZoom(this.src)" />
-        <div>
-          <strong>${u.name}</strong> (${u.role} • ${u.gender})<br/>
-          <span>📱 ${u.mobile} | 🪪 Aadhaar: ${u.aadhaarNum}</span><br/>
-          ${u.role === "Rider" ? `<span>🛵 ${u.vehicleType}: <strong>${u.vehicleNo}</strong> | DL: ${u.dlNum}</span>` : ""}
-        </div>
-      </div>
-      <div class="route-pill">
-        📍 <strong>Abhi Raste Mein:</strong> ${u.liveAddress || "Odisha"} (<a href="https://google.com{u.lat},${u.lng}" target="_blank">Live Map</a>)<br/>
-        🛣 <strong>Route:</strong> ${u.fromLoc || "-"} ➔ ${u.toLoc || "-"} (${u.statusText || "Active"})
-      </div>
-      <div style="display:flex;gap:6px;margin-top:6px;">
-        <img src="${u.aadhaarImg}" class="doc-thumb" onclick="openZoom(this.src)" title="Aadhaar Zoom" />
-        ${u.dlImg ? `<img src="${u.dlImg}" class="doc-thumb" onclick="openZoom(this.src)" title="DL Zoom" />` : ""}
-        <div style="display:flex;flex-direction:column;gap:4px;font-size:10px;">
-          <a href="https://uidai.gov.in" target="_blank">🔗 UIDAI Check</a>
-          <a href="https://parivahan.gov.in" target="_blank">🔗 Parivahan DL/RC</a>
-        </div>
-      </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
-        <button type="button" class="btn-sm" style="background:#10b981;color:#fff;" onclick="ownerApproveUser('${u.uid}',true)">✅ Approve</button>
-        <button type="button" class="btn-sm" style="background:#f59e0b;color:#fff;" onclick="ownerApproveUser('${u.uid}',false)">⏳ Hold</button>
-        <button type="button" class="btn-sm" style="background:#2563eb;color:#fff;" onclick="startZeroLeakCall('OwnerCall_${u.uid}')">📞 Call</button>
-        <button type="button" class="btn-sm" style="background:#dc2626;color:#fff;" onclick="ownerBlockUser('${u.uid}')">🚫 Permanent Block</button>
-      </div>
-    </div>
-  `).join("") || "Koi user nahi hai";
-
-  document.getElementById("ownerBlockedList").innerHTML = Object.values(blacklistMap || {}).map(b => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #fecaca;">
-      <span>🚫 ${b.name} (${b.mobile} | ${b.aadhaar})</span>
-      <button type="button" class="btn-sm" style="background:#059669;color:#fff;" onclick="ownerUnblockUser('${b.uid}')">🔓 Unblock</button>
-    </div>
-  `).join("") || "Koi blocked user nahi hai";
-
-    document.getElementById("ownerMonitorChatsList").innerHTML = Object.keys(chatsMap || {}).map(room => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #e2e8f0;">
-      <span>💬 ${room}</span>
-      <button type="button" class="btn-sm" style="background:#dbeafe;color:#1e40af;" onclick="openChatRoom('${room}','🛡 Safety Monitor: ${room}')">Dekhein</button>
-    </div>
-  `).join("") || "Koi chat nahi hai";
-}
-
-async function syncAllData() {
-  const s = await dbGet("settings");
-  if (s) {
-    if (s.ownerPin) savedPin = s.ownerPin;
-    autoApprove = !!s.autoApprove; loginFee = Number(s.loginFee || 0); walletBalance = Number(s.walletBalance || 0);
-  }
-  ngoLogs = (await dbGet("ngoLogs")) || []; usersMap = (await dbGet("users")) || {};
-  blacklistMap = (await dbGet("blacklist")) || {}; rideRequests = (await dbGet("rideRequests")) || {};
-  advanceBookings = (await dbGet("advanceBookings")) || {}; sosAlerts = (await dbGet("sosAlerts")) || {};
-  chatsMap = (await dbGet("chats")) || {};
-
-  if (currentUser && usersMap[currentUser.uid]) {
-    currentUser = usersMap[currentUser.uid];
-    localStorage.setItem("csc_user", JSON.stringify(currentUser));
-    const badge = document.getElementById("dashVerifiedBadge");
-    if (badge) { badge.className = currentUser.approved ? "badge-verified" : "badge-pending"; badge.innerText = currentUser.approved ? "✔ Verified" : "⏳ Pending"; }
-  }
-
-  const allReqs = Object.values(rideRequests || {});
-  const myActive = currentUser ? allReqs.find(r => r.status === "accepted" && (r.passUid === currentUser.uid || r.riderUid === currentUser.uid)) : null;
-  const activeBox = document.getElementById("activeRideBox");
-  if (activeBox) {
-    if (myActive) {
-      activeBox.style.display = "block"; document.getElementById("searchStatus").style.display = "none";
-      document.getElementById("activePartnerInfo").innerText = currentUser.role === "Rider" ? `🙋 Passenger: ${myActive.passName}` : `🛵 Rider: ${myActive.riderName} (${myActive.riderVehicle})`;
-      document.getElementById("activeRouteInfo").innerText = `🟢 ${myActive.pickup} ➔ 🔴 ${myActive.drop}`;
-      document.getElementById("rideOtpDisplay").innerText = myActive.otp;
-    } else { activeBox.style.display = "none"; }
-  }
-
-  if (currentUser && currentUser.role === "Rider" && currentUser.onDuty) {
-    const incoming = allReqs.find(r => r.status === "ringing" && r.targetRiderUid === currentUser.uid);
-    if (incoming) startRingPopup(incoming);
-  }
-
-  const advArr = Object.values(advanceBookings || {});
-  document.getElementById("advCountBadge").innerText = advArr.length;
-  document.getElementById("advanceInboxList").innerHTML = advArr.map(a => `
-    <div class="vault-item"><strong>🙋 ${a.passName}</strong> • 📅 ${a.date} ⏰ ${a.time}<br/><span>🟢 ${a.from} ➔ 🔴 ${a.to}</span></div>
-  `).join("") || "Koi advance booking nahi hai.";
-
-  if (isOwnerUnlocked) renderOwnerPanel();
-  if (document.getElementById("chatModal").style.display === "flex") renderChatMessages();
-}
-
-window.onload = function() {
-  fillPlacesList();
-  if (currentUser) showDashboard();
-  syncAllData();
-  setInterval(syncAllData, 4000);
-  setInterval(() => { if (currentUser) captureLiveGps(false); }, 10000);
-};
-function shareAppLink() {
+function shareApp() {
   const url = "https://github.io";
-  const msg = "🛵🚗 *Chalo Sath Chalte Hai* - Odisha Free Bike/Car Lift App!\n\nBina kisi kiraye (100% FREE ₹0) ke lift lein ya dein. Abhi judiye:\n" + url;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).catch(() => {});
-  }
+  const msg = "🙋 *Od-Deb-Passenger* - Odisha Free Bike/Car Lift App! Bina kisi kiraye ke lift lein:\n" + url;
   window.location.href = "https://whatsapp.com" + encodeURIComponent(msg);
 }
 
-window.addEventListener("DOMContentLoaded", () => {
-  const agreeBox = document.getElementById("agreeCheck")?.closest("div")?.parentElement;
-  if (agreeBox) {
-    agreeBox.innerHTML = `
-      <strong>📜 No-Force Agreement:</strong> Yeh 100% Free Lift seva hai. Koi kisi ko <strong>paise dene ke liye jabardasti nahi karega</strong>. Ride khatam hone ke baad agar Passenger apni khushi se Rider ko <strong>Petrol Sahyog (Tip)</strong> dena chahe toh de sakta hai, par yeh bilkul zaroori nahi hai.
-      <div style="margin-top:6px;"><input type="checkbox" id="agreeCheck" /> <label for="agreeCheck"><strong>Main sahmat hoon (I Agree)</strong></label></div>
-    `;
-  }
-});
-
-const oldEndRide = window.endCurrentRide;
-window.endCurrentRide = async function() {
-  if (typeof oldEndRide === "function") await oldEndRide();
-  alert("🏁 Ride Khatam Ho Gayi!\n\nYeh 100% FREE Lift thi. Agar Passenger apni khushi se Rider ko Petrol Sahyog (Tip) dena chahe toh de sakta hai (Bilkul zaroori nahi hai). Dhanyawad!");
-};
-function getDistKm(lat1, lon1, lat2, lon2) {
-  const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+function compressImg(inp, key, prevId) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"), s = Math.min(1, 520 / im.width);
+      c.width = im.width * s; c.height = im.height * s;
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      imgs[key] = c.toDataURL("image/jpeg", 0.5);
+      const p = document.getElementById(prevId); if (p) { p.src = imgs[key]; p.style.display = "block"; }
+    };
+    im.src = e.target.result;
+  };
+  r.readAsDataURL(f);
 }
 
-window.sendInstantRequest = async function() {
-  const pickup = document.getElementById("passPickup").value.trim() || myAddress;
-  const drop = document.getElementById("passDrop").value.trim();
-  const vPref = document.getElementById("passVehiclePref").value;
-  const gPref = document.getElementById("passGenderPref").value;
+async function registerPassenger() {
+  const name = document.getElementById("pName").value.trim();
+  const gender = document.getElementById("pGender").value;
+  const mobile = document.getElementById("pMobile").value.trim();
+  const famRel = document.getElementById("pFamRel").value;
+  const famMobile = document.getElementById("pFamMobile").value.trim();
+  const aadhaarNum = document.getElementById("pAadhaar").value.trim();
+
+  if (!name || !/^\d{10}$/.test(mobile)) return alert("Sahi Naam aur apna 10-digit Mobile Number dalein!");
+  if (famMobile && famMobile === mobile) return alert("⚠️ Aapka apna mobile number aur Family Emergency WhatsApp number ek nahi ho sakta! Kripya ghar ke kisi doosre sadasya ka alag number dalein.");
+  if (famMobile && !/^\d{10}$/.test(famMobile)) return alert("Family Emergency WhatsApp Number 10 digits ka hona chahiye!");
+  if (!/^\d{12}$/.test(aadhaarNum)) return alert("12-digit sahi Aadhaar Number dalein!");
+  if (!imgs.dp || !imgs.aadhaar) return alert("Live Selfie aur Aadhaar Photo dono zaroori hain!");
+  if (!document.getElementById("pAgree").checked) return alert("No-Force Agreement par tick karein!");
+
+  const blk = Object.values(blacklistMap || {}).some(b => b.mobile === mobile || b.aadhaar === aadhaarNum);
+  if (blk) return alert("🚫 Aapka Mobile ya Aadhaar Number Owner dwara Permanent Block hai!");
+
+  const uid = "u_" + mobile;
+  const ex = usersMap[uid] || {};
+  const obj = { uid, name, gender, mobile, familyRelation: famRel, familyMobile: famMobile, aadhaarNum, role: "Passenger", dp: imgs.dp, aadhaarImg: imgs.aadhaar, lat: myLat, lng: myLng, liveAddress: myAddr };
+  if (loginFee > 0 && !ex.uid) { walletBalance += loginFee; await dbPatch("settings", { walletBalance }); }
+  await dbPut(`users/${uid}`, obj);
+  me = obj; localStorage.setItem("od_deb_pass", JSON.stringify(me));
+  openDash();
+}
+function openDash() {
+  document.getElementById("regCard").style.display = "none";
+  document.getElementById("dashCard").style.display = "block";
+  document.getElementById("dDp").src = me.dp || DEFAULT_DP;
+  document.getElementById("dName").innerText = me.name;
+  document.getElementById("dSub").innerText = me.familyMobile ? `👨‍👩‍👧 ${me.familyRelation}: ${me.familyMobile}` : "⚠️ Family Emergency No. Missing";
+  const hr = new Date().getHours();
+  document.getElementById("nightBanner").style.display = (hr >= 20 || hr < 6) ? "block" : "none";
+  if (!map) {
+    map = L.map("map").setView([myLat, myLng], 14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+    myPin = L.marker([myLat, myLng]).addTo(map).bindPopup("📍 Aap Yahan Hain");
+  }
+  getGps(false);
+}
+
+function logoutPass() { localStorage.removeItem("od_deb_pass"); me = null; document.getElementById("dashCard").style.display = "none"; document.getElementById("regCard").style.display = "block"; }
+function switchTab(t) {
+  ["book", "adv", "notif", "hist"].forEach(k => {
+    document.getElementById("sec" + k[0].toUpperCase() + k.slice(1)).style.display = (k === t) ? "block" : "none";
+    document.getElementById("tb" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === t);
+  });
+}
+
+function getGps(show) {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(async p => {
+    myLat = p.coords.latitude; myLng = p.coords.longitude;
+    if (map && myPin) { myPin.setLatLng([myLat, myLng]); map.setView([myLat, myLng], 15); }
+    try { const r = await fetch(`https://openstreetmap.org{myLat}&lon=${myLng}`); const d = await r.json(); myAddr = (d.display_name || "Odisha").split(",").slice(0, 3).join(", "); } catch (e) {}
+    if (!document.getElementById("pPickup").value) document.getElementById("pPickup").value = myAddr;
+    if (me) { me.lat = myLat; me.lng = myLng; me.liveAddress = myAddr; await dbPatch(`users/${me.uid}`, { lat: myLat, lng: myLng, liveAddress: myAddr }); }
+    if (show) alert("GPS Update: " + myAddr);
+  });
+}
+
+function saveDailyRoute() {
+  const f = document.getElementById("pPickup").value.trim(), t = document.getElementById("pDrop").value.trim();
+  if (!f || !t) return alert("Pickup aur Drop dono likh kar Save dabaiye!");
+  localStorage.setItem("od_deb_saved_rt", JSON.stringify({ f, t }));
+  alert("⭐ Daily Route Save Ho Gaya!");
+}
+function loadDailyRoute() {
+  const s = JSON.parse(localStorage.getItem("od_deb_saved_rt") || "null");
+  if (!s) return alert("Pehle koi Daily Route Save karein!");
+  document.getElementById("pPickup").value = s.f; document.getElementById("pDrop").value = s.t;
+}
+
+function getDist(lat1, lon1, lat2, lon2) {
+  const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function sendRideRequest() {
+  const pickup = document.getElementById("pPickup").value.trim() || myAddr;
+  const drop = document.getElementById("pDrop").value.trim();
+  const vPref = document.getElementById("pVPref").value, gPref = document.getElementById("pGPref").value;
   if (!drop) return alert("Kahan tak jana hai (Destination) likhein!");
 
   const riders = Object.values(usersMap || {}).filter(u =>
-    u.role === "Rider" && u.approved && u.onDuty &&
-    (vPref === "Any" || u.vehicleType === vPref) &&
-    (gPref === "Any" || u.gender === gPref)
-  ).sort((a, b) => getDistKm(myLat, myLng, a.lat || myLat, a.lng || myLng) - getDistKm(myLat, myLng, b.lat || myLat, b.lng || myLng));
+    u.role === "Rider" && u.approved && u.onDuty && (u.seats || 1) > 0 &&
+    (vPref === "Any" || u.vehicleType === vPref) && (gPref === "Any" || u.gender === gPref)
+  ).sort((a, b) => getDist(myLat, myLng, a.lat || myLat, a.lng || myLng) - getDist(myLat, myLng, b.lat || myLat, b.lng || myLng));
 
-  if (!riders.length) {
-    document.getElementById("searchStatus").style.display = "block";
-    document.getElementById("searchStatus").innerText = "⏳ Abhi koi rider uplabdh nahi hai. Kripya kuchh samay baad dubara try karein!";
-    return;
-  }
+  const st = document.getElementById("searchTxt"); st.style.display = "block";
+  if (!riders.length) { st.innerText = "⏳ Abhi koi rider uplabdh nahi hai. Kripya kuchh samay baad dubara try karein!"; return; }
 
-  const reqId = "req_" + Date.now();
-  const otp = Math.floor(1000 + Math.random() * 9000);
+  const reqId = "req_" + Date.now(), otp = Math.floor(1000 + Math.random() * 9000);
   await dbPut(`rideRequests/${reqId}`, {
-    reqId, passUid: currentUser.uid, passName: currentUser.name, passDp: currentUser.dp,
-    pickup, drop, vPref, gPref, otp, status: "ringing", targetRiderUid: riders[0].uid,
-    triedRiders: [riders[0].uid], createdAt: Date.now()
+    reqId, passUid: me.uid, passName: me.name, passDp: me.dp, pickup, drop, vPref, gPref, otp,
+    status: "ringing", targetRiderUid: riders[0].uid, triedRiders: [riders[0].uid], createdAt: Date.now()
   });
-  await dbPatch(`users/${currentUser.uid}`, { fromLoc: pickup, toLoc: drop, statusText: "Rider Dhoondh Rahe Hain" });
-  document.getElementById("searchStatus").style.display = "block";
-  document.getElementById("searchStatus").innerText = `🔔 Sabse nazdeeki rider (${riders[0].name}) ko 30s ring bheji gayi hai (1/6)...`;
+  st.innerText = `🔔 Sabse nazdeeki rider (${riders[0].name}) ko 30s ring bheji gayi hai (1/6)...`;
+}
+
+function shareFamilyWhatsApp() {
+  if (!activeRide) return;
+  const msg = `🛡️ *Od-Deb-Passenger Safety Update*\nMain abhi *${activeRide.riderName}* ki gaadi (*${activeRide.riderVehicle}*) mein *${activeRide.pickup}* se *${activeRide.drop}* ja raha/rahi hoon.\n📍 Meri Abhi Ki Live Location:\nhttps://google.com{myLat},${myLng}`;
+  const phone = me.familyMobile ? ("91" + me.familyMobile) : "";
+  window.location.href = phone ? `https://whatsapp.com{phone}&text=${encodeURIComponent(msg)}` : `https://whatsapp.com{encodeURIComponent(msg)}`;
+}
+
+function openSafetyCard() {
+  if (!activeRide) return;
+  document.getElementById("safetyCardBody").innerHTML = `
+    <p><b>🙋 Passenger:</b> ${me.name}</p>
+    <p><b>🛵 Rider:</b> ${activeRide.riderName} (✔ Owner Verified)</p>
+    <p><b>🔢 Gaadi:</b> ${activeRide.riderVehicle}</p>
+    <p><b>🛣 Route:</b> ${activeRide.pickup} ➔ ${activeRide.drop}</p>
+    <p style="color:#059669;margin-top:6px;"><b>✅ Status:</b> 100% Free Community Lift (Zero Fare)</p>
+  `;
+  document.getElementById("safetyCardModal").style.display = "flex";
+}
+
+function openCancelModal() { document.getElementById("cancelModal").style.display = "flex"; }
+async function confirmPassCancel() {
+  if (!activeRide) return;
+  const sel = document.getElementById("cancelReasonSel").value;
+  const custom = document.getElementById("cancelCustomTxt").value.trim();
+  const reason = custom ? `${sel} - ${custom}` : sel;
+  document.getElementById("cancelModal").style.display = "none";
+  await dbPatch(`rideRequests/${activeRide.reqId}`, { status: "cancelled", cancelledBy: "Passenger (" + me.name + ")", cancelReason: reason });
+  await dbPut(`notifications/${activeRide.riderUid}/n_${Date.now()}`, { text: `❌ Passenger ${me.name} ne ride cancel ki. Wajah: ${reason}`, time: new Date().toLocaleTimeString() });
+  syncAll();
+}
+
+async function reportWrongRider() {
+  if (!activeRide || !confirm("⚠️ Kya samne aaya Rider ya Gaadi Number alag hai? Turant cancel karke Rider ID freeze karein?")) return;
+  await dbPatch(`users/${activeRide.riderUid}`, { approved: false, onDuty: false });
+  await dbPatch(`rideRequests/${activeRide.reqId}`, { status: "cancelled", cancelledBy: "Passenger Safety Report", cancelReason: "Wrong Rider / Vehicle Mismatch" });
+  alert("🚨 Safety Report bhej di gayi hai aur us Rider ki ID freeze kar di gayi hai! Kripya doosra rider book karein.");
+  syncAll();
+}
+
+async function bookAdvance() {
+  const from = document.getElementById("advFrom").value.trim(), to = document.getElementById("advTo").value.trim();
+  const date = document.getElementById("advDate").value, time = document.getElementById("advTime").value;
+  if (!from || !to || !date || !time) return alert("Pickup, Drop, Date aur Time sab bharein!");
+  const advId = "adv_" + Date.now();
+  await dbPut(`advanceBookings/${advId}`, { advId, passUid: me.uid, passName: me.name, from, to, date, time, status: "open" });
+  alert("📅 Advance Booking bhej di gayi hai! Rider accept karte hi 🔔 Notification Box mein update aayega.");
+  syncAll();
+}
+
+function setStars(n) { selectedStars = n; document.getElementById("starTxt").innerText = `${n} / 5 Stars`; }
+async function submitRating() {
+  const fb = document.getElementById("feedbackInp").value.trim();
+  const req = rideRequests[rateReqId];
+  if (req && req.riderUid) {
+    const r = usersMap[req.riderUid] || {};
+    await dbPatch(`users/${req.riderUid}`, { ratingSum: (r.ratingSum || 0) + selectedStars, ratingCount: (r.ratingCount || 0) + 1 });
+    await dbPatch(`rideRequests/${rateReqId}`, { rating: selectedStars, feedback: fb, rated: true });
+  }
+  document.getElementById("ratingModal").style.display = "none"; rateReqId = null; syncAll();
+}
+
+async function sendSOS() {
+  if (!confirm("🚨 Emergency SOS bhejein?")) return;
+  await dbPut(`sosAlerts/sos_${Date.now()}`, { name: me ? me.name : "Passenger", role: "Passenger", lat: myLat, lng: myLng, address: myAddr });
+  alert("🚨 SOS Alert Owner aur Control Room ko bhej diya gaya hai!");
+}
+
+function openChat(room, title) { chatRoom = room; document.getElementById("chatHeader").innerText = title; document.getElementById("chatModal").style.display = "flex"; renderChat(); }
+function openActiveChat() { if (activeRide) openChat("ride_" + activeRide.reqId, "💬 " + activeRide.riderName); }
+function openSupportChat() { openChat("support_" + (me ? me.uid : "guest"), "📩 Owner Support Chat"); }
+function renderChat() {
+  const msgs = Object.values((chatsMap && chatsMap[chatRoom]) || {});
+  document.getElementById("chatMsgsBox").innerHTML = msgs.map(m => `<div class="msg ${m.sender === (me ? me.name : 'Passenger') ? 'msg-me' : 'msg-other'}"><strong>${m.sender}:</strong> ${m.text || ""}${m.media ? `<br/><img src="${m.media}" style="max-width:160px;border-radius:6px;margin-top:4px;"/>` : ""}</div>`).join("") || "<p style='font-size:11px;color:#64748b;'>Koi message nahi hai</p>";
+}
+async function sendTextMsg() {
+  const inp = document.getElementById("chatMsgInp"); const text = inp.value.trim(); if (!text) return;
+  await dbPut(`chats/${chatRoom}/m_${Date.now()}`, { sender: me ? me.name : "Passenger", text, time: Date.now() });
+  inp.value = ""; syncAll();
+}
+function sendMediaMsg(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const im = new Image();
+    im.onload = async () => {
+      const c = document.createElement("canvas"), s = Math.min(1, 480 / im.width);
+      c.width = im.width * s; c.height = im.height * s;
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      await dbPut(`chats/${chatRoom}/m_${Date.now()}`, { sender: me ? me.name : "Passenger", media: c.toDataURL("image/jpeg", 0.5), time: Date.now() });
+      syncAll();
+    };
+    im.src = e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+async function syncAll() {
+  const s = await dbGet("settings");
+  if (s) { loginFee = Number(s.loginFee || 0); walletBalance = Number(s.walletBalance || 0); document.getElementById("pFeeTxt").innerText = `💳 Contribution: ₹${loginFee}`; }
+  usersMap = (await dbGet("users")) || {}; blacklistMap = (await dbGet("blacklist")) || {};
+  rideRequests = (await dbGet("rideRequests")) || {}; advanceBookings = (await dbGet("advanceBookings")) || {};
+  chatsMap = (await dbGet("chats")) || {};
+
+  const allReqs = Object.values(rideRequests || {});
+  const myReqs = me ? allReqs.filter(r => r.passUid === me.uid).sort((a, b) => b.createdAt - a.createdAt) : [];
+  const latest = myReqs[0];
+  const st = document.getElementById("searchTxt");
+
+  if (latest && latest.status === "ringing") {
+    st.style.display = "block"; st.innerText = `🔔 Rider ko ring ja rahi hai (${(latest.triedRiders || []).length}/6)...`;
+  } else if (latest && latest.status === "timeout") {
+    st.style.display = "block"; st.innerText = "⏳ Sabhi aas-paas ke riders busy hain ya request kaat di gayi hai. Kripya kuchh samay baad dubara try karein!";
+  } else if (st) { st.style.display = "none"; }
+
+  activeRide = myReqs.find(r => r.status === "accepted") || null;
+  const actBox = document.getElementById("activeRideBox");
+  livePins.forEach(p => map && map.removeLayer(p)); livePins = [];
+
+  if (activeRide && actBox) {
+    actBox.style.display = "block";
+    document.getElementById("actRiderDp").src = activeRide.riderDp || DEFAULT_DP;
+    document.getElementById("actRiderName").innerText = activeRide.riderName;
+    document.getElementById("actRiderSub").innerText = `${activeRide.riderVehicle} • ⭐ ${activeRide.riderRating || "New"}`;
+    document.getElementById("actOtp").innerText = activeRide.otp;
+    document.getElementById("actRoute").innerText = `🟢 ${activeRide.pickup} ➔ 🔴 ${activeRide.drop}`;
+    const ru = usersMap[activeRide.riderUid];
+    if (ru && ru.lat && map) livePins.push(L.marker([ru.lat, ru.lng]).addTo(map).bindPopup(`🛵 ${ru.name} (${ru.vehicleNo})`).openPopup());
+  } else if (actBox) {
+    actBox.style.display = "none";
+    Object.values(usersMap || {}).filter(u => u.role === "Rider" && u.approved && u.onDuty && u.lat && map).forEach(r => {
+      const avg = r.ratingCount ? (r.ratingSum / r.ratingCount).toFixed(1) : "New";
+      livePins.push(L.marker([r.lat, r.lng]).addTo(map).bindPopup(`🛵 <b>${r.name}</b> (${r.vehicleNo}) • ⭐ ${avg}`));
+    });
+  }
+
+  const unrated = myReqs.find(r => r.status === "completed" && !r.rated);
+  if (unrated && rateReqId !== unrated.reqId) { rateReqId = unrated.reqId; document.getElementById("ratingModal").style.display = "flex"; }
+
+  const myNotifs = me ? Object.values((await dbGet(`notifications/${me.uid}`)) || {}) : [];
+  document.getElementById("notifCnt").innerText = myNotifs.length;
+  if (myNotifs.length > lastNotifCount && lastNotifCount !== 0) playNotifSound();
+  lastNotifCount = myNotifs.length;
+  document.getElementById("notifListBox").innerHTML = myNotifs.reverse().map(n => `<div class="box-item">${n.text} <span style="font-size:10px;color:#64748b;">(${n.time})</span></div>`).join("") || "Koi notification nahi hai";
+
+  const myAdvs = me ? Object.values(advanceBookings || {}).filter(a => a.passUid === me.uid).reverse() : [];
+  document.getElementById("myAdvList").innerHTML = myAdvs.map(a => `<div class="box-item"><b>${a.from} ➔ ${a.to}</b> • 📅 ${a.date} ⏰ ${a.time} • <b>${a.status.toUpperCase()}</b> ${a.riderName ? `(${a.riderName})` : ""}</div>`).join("");
+
+  document.getElementById("histListBox").innerHTML = myReqs.map(r => `
+    <div class="box-item">
+      <strong>🛵 ${r.riderName || "Searching"}</strong> • <b>${r.status.toUpperCase()}</b><br/>
+      <span>🟢 ${r.pickup} ➔ 🔴 ${r.drop}</span>
+      ${r.cancelReason ? `<br/><span style="color:#dc2626;">❌ Cancel: ${r.cancelReason}</span>` : ""}
+      ${r.rating ? `<br/><span style="color:#d97706;">⭐ ${r.rating}/5: ${r.feedback || ""}</span>` : ""}
+    </div>
+  `).join("") || "Abhi koi ride history nahi hai";
+
+  if (document.getElementById("chatModal").style.display === "flex") renderChat();
+}
+
+window.onload = () => {
+  document.getElementById("placesList").innerHTML = places.map(p => `<option value="${p}">`).join("");
+  if (me) openDash();
+  syncAll(); setInterval(syncAll, 4000); setInterval(() => { if (me) getGps(false); }, 10000);
 };
-
-window.forwardOrCancelRing = async function(req) {
-  document.getElementById("riderRingModal").style.display = "none";
-  activeRingId = null;
-  const tried = req.triedRiders || [];
-  if (tried.length >= 6) {
-    await dbPatch(`rideRequests/${req.reqId}`, { status: "timeout" });
-    return;
-  }
-  const nextRider = Object.values(usersMap || {}).filter(u =>
-    u.role === "Rider" && u.approved && u.onDuty && !tried.includes(u.uid) &&
-    (req.vPref === "Any" || u.vehicleType === req.vPref) &&
-    (req.gPref === "Any" || u.gender === req.gPref)
-  ).sort((a, b) => getDistKm(myLat, myLng, a.lat || myLat, a.lng || myLng) - getDistKm(myLat, myLng, b.lat || myLat, b.lng || myLng))[0];
-
-  if (nextRider) {
-    tried.push(nextRider.uid);
-    await dbPatch(`rideRequests/${req.reqId}`, { targetRiderUid: nextRider.uid, triedRiders: tried });
-  } else {
-    await dbPatch(`rideRequests/${req.reqId}`, { status: "timeout" });
-  }
-};
-
-setInterval(() => {
-  if (!currentUser || currentUser.role !== "Passenger") return;
-  const myLatest = Object.values(rideRequests || {}).filter(r => r.passUid === currentUser.uid).sort((a,b) => b.createdAt - a.createdAt)[0];
-  const st = document.getElementById("searchStatus");
-  if (!myLatest || !st) return;
-  if (myLatest.status === "ringing") {
-    st.style.display = "block";
-    st.innerText = `🔔 Rider ko ring ja rahi hai (${(myLatest.triedRiders||[]).length}/6) • 30s mein accept na karne par agle rider ko jayegi...`;
-  } else if (myLatest.status === "timeout") {
-    st.style.display = "block";
-    st.innerText = "⏳ Sabhi aas-paas ke riders busy hain ya request kaat di gayi hai. Kripya kuchh samay baad dubara try karein!";
-  }
-}, 2500);
 </script>
 </body>
 </html>
-
-
-
-

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Discover deb - Owner Master Control</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #0f172a; color: #f8fafc; min-height: 100vh;
+      padding-top: calc(env(safe-area-inset-top, 18px) + 14px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 20px);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .wrap { width: 100%; max-width: 500px; padding: 0 12px; }
+    header {
+      background: linear-gradient(135deg, #064e3b, #047857); padding: 14px;
+      border-radius: 16px; margin-bottom: 12px; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 16px; font-weight: 800; }
+    header p { font-size: 11px; color: #a7f3d0; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-box h2 { font-size: 22px; font-weight: 900; }
+    .stat-box span { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+    .t-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .t-btn.active { background: #10b981; color: #0f172a; border-color: #10b981; }
+    input, select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; outline: none; }
+    .btn { padding: 8px 12px; border-radius: 10px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .btn-green { background: #10b981; color: #064e3b; }
+    .btn-blue { background: #3b82f6; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-red { background: #ef4444; color: #fff; }
+    .profile-card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+    .dp { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; cursor: zoom-in; }
+    .doc { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #64748b; cursor: zoom-in; }
+    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: #1e293b; width: 100%; max-width: 440px; border-radius: 16px; padding: 14px; max-height: 85vh; overflow-y: auto; }
+    .chat-area { height: 220px; overflow-y: auto; background: #0f172a; border-radius: 10px; padding: 8px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .msg { max-width: 82%; padding: 7px 10px; border-radius: 10px; font-size: 12px; }
+    .msg-me { align-self: flex-end; background: #059669; color: #fff; }
+    .msg-other { align-self: flex-start; background: #334155; color: #f8fafc; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>👑 Discover deb</h1>
+      <p>Owner Master Control • Odisha</p>
+    </div>
+    <button type="button" id="lockBtn" class="btn btn-red" style="display:none;" onclick="lockApp()">🔒 Lock</button>
+  </header>
+
+  <div id="loginBox" class="card" style="text-align:center;">
+    <h2 style="font-size:16px;margin-bottom:6px;">🔐 Discover deb Admin Login</h2>
+    <p style="font-size:11px;color:#94a3b8;margin-bottom:10px;">10-Character Owner Password Dalein</p>
+    <input type="password" id="pinInp" maxlength="10" placeholder="Enter 10-char password" style="text-align:center;letter-spacing:2px;margin-bottom:10px;" />
+    <button type="button" class="btn btn-green" style="width:100%;padding:12px;" onclick="unlockApp()">🔓 Unlock Discover deb</button>
+  </div>
+  <div id="mainPanel" style="display:none;">
+    <div id="sosBanner" class="card" style="display:none;background:#7f1d1d;border-color:#ef4444;">
+      <strong style="font-size:13px;">🚨 EMERGENCY SOS ALERTS!</strong>
+      <div id="sosList" style="margin-top:6px;font-size:12px;"></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-box"><h2 id="cntTotalRiders" style="color:#10b981;">0</h2><span>🛵 Total Riders</span></div>
+      <div class="stat-box"><h2 id="cntTotalPass" style="color:#3b82f6;">0</h2><span>🙋 Total Passengers</span></div>
+      <div class="stat-box"><h2 id="cntDutyOn" style="color:#facc15;">0</h2><span>🟢 Live Duty ON</span></div>
+      <div class="stat-box"><h2 id="cntOnRide" style="color:#f472b6;">0</h2><span>🚀 Active On-Ride</span></div>
+    </div>
+
+    <div class="tab-bar">
+      <button type="button" id="tbLive" class="t-btn active" onclick="showTab('live')">📍 Live Map</button>
+      <button type="button" id="tbRiders" class="t-btn" onclick="showTab('riders')">🛵 Riders</button>
+      <button type="button" id="tbPass" class="t-btn" onclick="showTab('pass')">🙋 Passengers</button>
+      <button type="button" id="tbCtrl" class="t-btn" onclick="showTab('ctrl')">⚙ Control</button>
+    </div>
+
+    <div id="secLive" class="card">
+      <h3 style="font-size:14px;color:#10b981;margin-bottom:8px;">📍 Live Duty ON & On-Ride Riders Tracker</h3>
+      <div id="liveRidersList">Loading...</div>
+    </div>
+
+    <div id="secRiders" class="card" style="display:none;">
+      <h3 style="font-size:14px;color:#10b981;margin-bottom:8px;">🛵 Har Rider Ka Poora Profile</h3>
+      <div id="ridersProfileList">Loading...</div>
+    </div>
+
+    <div id="secPass" class="card" style="display:none;">
+      <h3 style="font-size:14px;color:#3b82f6;margin-bottom:8px;">🙋 Har Passenger Ka Poora Profile</h3>
+      <div id="passProfileList">Loading...</div>
+    </div>
+
+    <div id="secCtrl" style="display:none;">
+      <div class="card">
+        <h3 style="font-size:14px;margin-bottom:8px;">✅ Rider Approval Mode</h3>
+        <div class="row" style="justify-content:space-between;">
+          <span id="approveModeLabel" style="font-size:12px;">Mode: Owner Approval Only</span>
+          <button type="button" id="toggleApproveBtn" class="btn btn-amber" onclick="toggleApproveMode()">Switch Mode</button>
+        </div>
+        <label style="display:block;font-size:11px;color:#94a3b8;margin:10px 0 4px;">💳 Login Contribution Fee:</label>
+        <select id="feeSel" onchange="saveFee()">
+          <option value="0">🆓 FREE (₹0)</option>
+          <option value="10">₹10 / Login</option>
+          <option value="20">₹20 / Login</option>
+          <option value="30">₹30 / Login</option>
+          <option value="40">₹40 / Login</option>
+          <option value="50">₹50 / Login</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+          <strong style="font-size:13px;">💰 Owner Wallet (NGO/Bank):</strong>
+          <strong id="walletTxt" style="color:#10b981;font-size:16px;">₹0</strong>
+        </div>
+        <div class="row">
+          <input type="text" id="ngoInp" placeholder="NGO/Bank transfer note..." style="flex:1;" />
+          <button type="button" class="btn btn-blue" onclick="addNgoLog()">Send</button>
+        </div>
+        <div id="ngoLogsBox" style="font-size:11px;color:#94a3b8;margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px;color:#ef4444;margin-bottom:6px;">🚫 Permanent Blocked Users (1-Click Unblock)</h3>
+        <div id="blockedList" style="font-size:12px;">Koi blocked user nahi hai</div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px;color:#38bdf8;margin-bottom:6px;">🛡 Safety Chat Monitor, Cancels & Ride History</h3>
+        <div id="chatsList" style="font-size:12px;margin-bottom:8px;"></div>
+        <div id="historyList" style="font-size:11px;color:#cbd5e1;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:13px;margin-bottom:6px;">🔑 Change 10-Char Owner Password</h3>
+        <div class="row">
+          <input type="text" id="newPinInp" maxlength="10" placeholder="New 10-char password" style="flex:1;" />
+          <button type="button" class="btn btn-green" onclick="updatePin()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="zoomModal" onclick="this.style.display='none'">
+  <div class="modal-box" style="text-align:center;">
+    <p style="font-size:11px;color:#94a3b8;margin-bottom:6px;">🔍 Tap karke band karein (Phone gallery mein download nahi hoga)</p>
+    <img id="zoomImg" src="" style="width:100%;border-radius:10px;" />
+  </div>
+</div>
+
+<div class="modal-bg" id="chatModal">
+  <div class="modal-box">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+      <strong id="chatTitle" style="font-size:13px;">💬 Chat</strong>
+      <button type="button" class="btn btn-red" onclick="document.getElementById('chatModal').style.display='none'">✕</button>
+    </div>
+    <div class="chat-area" id="chatMsgs"></div>
+    <div class="row">
+      <input type="text" id="chatInp" placeholder="Owner reply likhein..." style="flex:1;" />
+      <button type="button" class="btn btn-green" onclick="sendOwnerMsg()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB_URL = "https://firebasedatabase.app";
+const DEFAULT_DP = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23334155'/><circle cx='50' cy='38' r='18' fill='%2394a3b8'/><path d='M20 88c5-20 55-20 60 0' fill='%2394a3b8'/></svg>";
+
+let savedPin = "Odisha2026", autoApprove = false, loginFee = 0, walletBalance = 0;
+let usersMap = {}, blacklistMap = {}, rideRequests = {}, sosAlerts = {}, chatsMap = {}, ngoLogs = [];
+let unlocked = false, activeRoom = "";
+
+async function dbGet(p) { try { const r = await fetch(`${DB_URL}/${p}.json`); return await r.json(); } catch (e) { return null; } }
+async function dbPut(p, d) { try { await fetch(`${DB_URL}/${p}.json`, { method: "PUT", body: JSON.stringify(d) }); } catch (e) {} }
+async function dbPatch(p, d) { try { await fetch(`${DB_URL}/${p}.json`, { method: "PATCH", body: JSON.stringify(d) }); } catch (e) {} }
+async function dbDel(p) { try { await fetch(`${DB_URL}/${p}.json`, { method: "DELETE" }); } catch (e) {} }
+
+function unlockApp() {
+  const val = document.getElementById("pinInp").value.trim();
+  if (val === savedPin) {
+    unlocked = true;
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("mainPanel").style.display = "block";
+    document.getElementById("lockBtn").style.display = "inline-block";
+    renderAll();
+  } else { alert("Galat Owner Password!"); }
+}
+function lockApp() {
+  unlocked = false;
+  document.getElementById("loginBox").style.display = "block";
+  document.getElementById("mainPanel").style.display = "none";
+  document.getElementById("lockBtn").style.display = "none";
+  document.getElementById("pinInp").value = "";
+}
+
+function showTab(t) {
+  ["live", "riders", "pass", "ctrl"].forEach(k => {
+    document.getElementById("sec" + k[0].toUpperCase() + k.slice(1)).style.display = (k === t) ? "block" : "none";
+    document.getElementById("tb" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === t);
+  });
+}
+
+function openZoom(src) {
+  if (!src) return;
+  document.getElementById("zoomImg").src = src;
+  document.getElementById("zoomModal").style.display = "flex";
+}
+
+async function toggleApproveMode() {
+  autoApprove = !autoApprove;
+  await dbPatch("settings", { autoApprove });
+  renderAll();
+}
+async function saveFee() {
+  loginFee = Number(document.getElementById("feeSel").value || 0);
+  await dbPatch("settings", { loginFee });
+}
+async function updatePin() {
+  const np = document.getElementById("newPinInp").value.trim();
+  if (np.length !== 10) return alert("Exact 10 characters ka password dalein!");
+  savedPin = np; await dbPatch("settings", { ownerPin: savedPin });
+  alert("Owner Password update ho gaya!");
+}
+async function addNgoLog() {
+  const txt = document.getElementById("ngoInp").value.trim();
+  if (!txt) return;
+  ngoLogs.unshift({ text: txt, time: new Date().toLocaleString() });
+  await dbPut("ngoLogs", ngoLogs.slice(0, 25));
+  document.getElementById("ngoInp").value = "";
+  renderAll();
+}
+
+async function setApproval(uid, st) { await dbPatch(`users/${uid}`, { approved: st }); syncData(); }
+async function surprisePinCheck(uid) {
+  await dbPatch(`users/${uid}`, { surpriseCheck: Date.now() });
+  alert("🔔 Rider ke phone par 15-second 4-Digit Secret PIN Check bhej diya gaya hai!");
+}
+async function blockUser(uid) {
+  const u = usersMap[uid]; if (!u || !confirm(`${u.name} ko Permanent Block karein?`)) return;
+  await dbPut(`blacklist/blk_${u.mobile}`, { name: u.name, mobile: u.mobile, aadhaar: u.aadhaarNum || "", vehicle: u.vehicleNo || "" });
+  await dbDel(`users/${uid}`); syncData();
+}
+async function unblockUser(k) { await dbDel(`blacklist/${k}`); syncData(); }
+async function clearSos(k) { await dbDel(`sosAlerts/${k}`); syncData(); }
+function startOwnerCall(uid, name) {
+  openChat("call_" + uid, "📞 Online Call / Voice Room: " + name);
+}
+function openChat(room, title) {
+  activeRoom = room;
+  document.getElementById("chatTitle").innerText = title;
+  document.getElementById("chatModal").style.display = "flex";
+  renderChat();
+}
+function renderChat() {
+  const msgs = Object.values((chatsMap && chatsMap[activeRoom]) || {});
+  document.getElementById("chatMsgs").innerHTML = msgs.map(m => `
+    <div class="msg ${m.sender === 'Owner' ? 'msg-me' : 'msg-other'}">
+      <strong>${m.sender}:</strong> ${m.text || ""}
+      ${m.media ? `<br/><img src="${m.media}" style="max-width:160px;border-radius:6px;margin-top:4px;" onclick="openZoom(this.src)" />` : ""}
+    </div>
+  `).join("") || "<p style='font-size:11px;color:#94a3b8;'>Koi message nahi hai</p>";
+}
+async function sendOwnerMsg() {
+  const inp = document.getElementById("chatInp");
+  const text = inp.value.trim(); if (!text) return;
+  await dbPut(`chats/${activeRoom}/m_${Date.now()}`, { sender: "Owner", text, time: Date.now() });
+  inp.value = ""; syncData();
+}
+
+function renderAll() {
+  if (!unlocked) return;
+  const users = Object.values(usersMap || {});
+  const riders = users.filter(u => u.role === "Rider");
+  const pass = users.filter(u => u.role === "Passenger");
+  const dutyOn = riders.filter(r => r.onDuty);
+  const activeRides = Object.values(rideRequests || {}).filter(r => r.status === "accepted");
+
+  document.getElementById("cntTotalRiders").innerText = riders.length;
+  document.getElementById("cntTotalPass").innerText = pass.length;
+  document.getElementById("cntDutyOn").innerText = dutyOn.length;
+  document.getElementById("cntOnRide").innerText = activeRides.length;
+
+  document.getElementById("approveModeLabel").innerText = autoApprove ? "Mode: 🟢 Auto Approval ON" : "Mode: 🟡 Owner Approval Only";
+  document.getElementById("feeSel").value = String(loginFee || 0);
+  document.getElementById("walletTxt").innerText = "₹" + (walletBalance || 0);
+  document.getElementById("ngoLogsBox").innerHTML = (ngoLogs || []).map(l => `<div>• ${l.text} (${l.time})</div>`).join("");
+
+  const sosEntries = Object.entries(sosAlerts || {});
+  document.getElementById("sosBanner").style.display = sosEntries.length ? "block" : "none";
+  document.getElementById("sosList").innerHTML = sosEntries.map(([k, s]) => `
+    <div style="padding:5px 0;border-bottom:1px solid #991b1b;">
+      🚨 <b>${s.name}</b> (${s.role}) • 📍 ${s.address || "Odisha"}
+      <a href="https://google.com{s.lat},${s.lng}" target="_blank" style="color:#fef08a;margin-left:6px;">[Map]</a>
+      <button type="button" class="btn btn-green" style="padding:2px 6px;font-size:10px;margin-left:6px;" onclick="clearSos('${k}')">Clear</button>
+    </div>
+  `).join("");
+
+  document.getElementById("liveRidersList").innerHTML = dutyOn.map(r => `
+    <div class="profile-card" style="border-color:#10b981;">
+      <strong>🛵 ${r.name}</strong> (${r.vehicleType} • ${r.vehicleNo}) • <span style="color:#facc15;">${r.dutyMode || "All-Route"}</span><br/>
+      <span style="color:#94a3b8;">📍 Live: ${r.liveAddress || "Odisha"}</span><br/>
+      <span style="color:#38bdf8;">🛣 Route: ${r.fromLoc || "Any"} ➔ ${r.toLoc || "Any"} • Seats Left: ${r.seats || 1}</span>
+      <div class="row" style="margin-top:6px;">
+        <a href="https://google.com{r.lat},${r.lng}" target="_blank" class="btn btn-blue" style="text-decoration:none;">🗺 Live Map</a>
+        <button type="button" class="btn btn-amber" onclick="surprisePinCheck('${r.uid}')">🔔 Surprise PIN Check</button>
+      </div>
+    </div>
+  `).join("") || "<p style='color:#94a3b8;font-size:12px;'>Abhi koi Rider Duty ON nahi hai</p>";
+
+  document.getElementById("ridersProfileList").innerHTML = riders.map(r => {
+    const avg = r.ratingCount ? (r.ratingSum / r.ratingCount).toFixed(1) : "New";
+    return `
+    <div class="profile-card">
+      <div class="row" style="margin-bottom:6px;">
+        <img src="${r.dp || DEFAULT_DP}" class="dp" onclick="openZoom(this.src)" />
+        <div>
+          <strong>🛵 ${r.name}</strong> (${r.gender}) • ⭐ ${avg} (${r.ratingCount || 0})<br/>
+          <span style="color:#cbd5e1;">📱 ${r.mobile} • 🔢 ${r.vehicleNo} (${r.vehicleType})</span><br/>
+          <span style="color:#94a3b8;">🪪 Aadhaar: ${r.aadhaarNum} | DL: ${r.dlNum} | PIN: ${r.secretPin || "----"}</span><br/>
+          <span style="color:#38bdf8;">📍 ${r.liveAddress || "Odisha"} • Status: ${r.approved ? "✔ Verified" : "⏳ Pending"}</span>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:6px;">
+        <img src="${r.aadhaarImg}" class="doc" onclick="openZoom(this.src)" />
+        <img src="${r.dlImg}" class="doc" onclick="openZoom(this.src)" />
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-green" onclick="setApproval('${r.uid}',true)">✔ Approve</button>
+        <button type="button" class="btn btn-amber" onclick="setApproval('${r.uid}',false)">⏳ Hold</button>
+        <button type="button" class="btn btn-blue" onclick="startOwnerCall('${r.uid}','${r.name}')">📞 Call</button>
+        <button type="button" class="btn btn-red" onclick="blockUser('${r.uid}')">🚫 Block</button>
+      </div>
+    </div>`;
+  }).join("") || "<p style='color:#94a3b8;font-size:12px;'>Koi Rider profile nahi hai</p>";
+
+  document.getElementById("passProfileList").innerHTML = pass.map(p => {
+    const famTxt = p.familyMobile
+      ? `<span style="color:#10b981;">👨‍👩‍👧 ${p.familyRelation || "Family"}: ${p.familyMobile} (✔ Added)</span>`
+      : `<span style="color:#ef4444;font-weight:700;">⚠️ Family Emergency No: Not Added (Call Reminder)</span>`;
+    return `
+    <div class="profile-card">
+      <div class="row" style="margin-bottom:6px;">
+        <img src="${p.dp || DEFAULT_DP}" class="dp" style="border-color:#3b82f6;" onclick="openZoom(this.src)" />
+        <div>
+          <strong>🙋 ${p.name}</strong> (${p.gender})<br/>
+          <span style="color:#cbd5e1;">📱 ${p.mobile} • 🪪 Aadhaar: ${p.aadhaarNum}</span><br/>
+          ${famTxt}<br/>
+          <span style="color:#94a3b8;">📍 ${p.liveAddress || "Odisha"}</span>
+        </div>
+      </div>
+      <div class="row">
+        <img src="${p.aadhaarImg}" class="doc" onclick="openZoom(this.src)" />
+        <button type="button" class="btn btn-blue" onclick="startOwnerCall('${p.uid}','${p.name}')">📞 Call / Remind</button>
+        <button type="button" class="btn btn-red" onclick="blockUser('${p.uid}')">🚫 Block</button>
+      </div>
+    </div>`;
+  }).join("") || "<p style='color:#94a3b8;font-size:12px;'>Koi Passenger profile nahi hai</p>";
+
+  document.getElementById("blockedList").innerHTML = Object.entries(blacklistMap || {}).map(([k, b]) => `
+    <div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid #334155;">
+      <span>🚫 ${b.name} (${b.mobile} / ${b.aadhaar})</span>
+      <button type="button" class="btn btn-green" onclick="unblockUser('${k}')">✅ Unblock</button>
+    </div>
+  `).join("") || "Koi blocked user nahi hai";
+
+  document.getElementById("chatsList").innerHTML = Object.keys(chatsMap || {}).map(rm => `
+    <div class="row" style="justify-content:space-between;padding:4px 0;border-bottom:1px solid #334155;">
+      <span>💬 ${rm}</span>
+      <button type="button" class="btn btn-blue" onclick="openChat('${rm}','🛡 ${rm}')">Open</button>
+    </div>
+  `).join("") || "Koi chat nahi hai";
+
+  document.getElementById("historyList").innerHTML = Object.values(rideRequests || {}).slice(-15).reverse().map(r => `
+    <div style="padding:4px 0;border-bottom:1px solid #334155;">
+      <b>${r.passName}</b> ➔ ${r.riderName || "Searching"} (${r.pickup} to ${r.drop}) • <b>${r.status}</b>
+      ${r.cancelReason ? `<br/><span style="color:#fca5a5;">❌ Cancel (${r.cancelledBy}): ${r.cancelReason}</span>` : ""}
+      ${r.rating ? `<br/><span style="color:#fde047;">⭐ ${r.rating}/5: ${r.feedback || ""}</span>` : ""}
+    </div>
+  `).join("") || "Koi ride history nahi hai";
+}
+
+async function syncData() {
+  const s = await dbGet("settings");
+  if (s) { if (s.ownerPin) savedPin = s.ownerPin; autoApprove = !!s.autoApprove; loginFee = Number(s.loginFee || 0); walletBalance = Number(s.walletBalance || 0); }
+  usersMap = (await dbGet("users")) || {}; blacklistMap = (await dbGet("blacklist")) || {};
+  rideRequests = (await dbGet("rideRequests")) || {}; sosAlerts = (await dbGet("sosAlerts")) || {};
+  chatsMap = (await dbGet("chats")) || {}; ngoLogs = (await dbGet("ngoLogs")) || [];
+  if (unlocked) renderAll();
+  if (document.getElementById("chatModal").style.display === "flex") renderChat();
+}
+window.onload = () => { syncData(); setInterval(syncData, 4000); };
+</script>
+</body>
+</html>
